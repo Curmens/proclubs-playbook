@@ -117,7 +117,6 @@ li.on{background:var(--p2);color:var(--ink);border-left-color:var(--us)}li.on::b
 #st{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.8px;padding:5px 14px;border-radius:4px;background:var(--us);color:#fff;text-align:center;min-width:190px}#st.op{background:var(--op)}#st.gl{background:var(--shot);color:#111}
 .clk{justify-self:end;display:flex;gap:10px;align-items:baseline}.clk b{font:700 17px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}.clk span{font:600 11px Inter,system-ui,sans-serif;color:var(--mut);letter-spacing:.4px}
 .pw{border-radius:0 0 4px 4px}
-#ban{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--shot);color:#111;font:800 22px Inter,system-ui,sans-serif;letter-spacing:1px;padding:10px 22px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}#ban.show{opacity:1}#ban.won{background:var(--us);color:#fff}
 .ev{display:flex;gap:8px;align-items:center;margin-bottom:3px}.ev time{font:600 11px Inter,system-ui,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
 .ev em{font-style:normal;font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.6px;color:var(--ink);padding:1px 6px;border-radius:3px;background:#2a2f36}.ev em.g{background:var(--shot);color:#111}.ev em.o{background:#4a2326;color:#f6c3c6}.ev em.w{background:#1d3a75;color:#d6e2ff}
 .ctl{margin-top:5px;font-size:12.5px;color:var(--mut)}.ctl b{color:var(--ink);font-weight:600}
@@ -134,6 +133,19 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 .fine{font-size:12px;color:var(--mut);margin:10px 0 0}
 #pc .pls{margin-top:6px}
 .hr{display:flex;flex-direction:column;gap:8px;align-items:flex-end}@media(max-width:680px){.hr{align-items:flex-start}}
+
+.hr::-webkit-scrollbar{display:none}
+@media(max-width:680px){
+.wrap{padding:0 12px 28px}.top{padding:14px 0 12px;gap:12px;margin-bottom:12px}h1{font-size:22px}.crest{width:34px;height:34px;font-size:13px}.chips{margin-top:6px}
+.hr{width:100%;flex-direction:row;align-items:center;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -12px;padding:0 12px;width:calc(100% + 24px)}
+.hr>*{flex:none}.tg{flex-wrap:nowrap}.tg button{min-height:36px;white-space:nowrap;padding:0 10px;font-size:12.5px}.seg button{white-space:nowrap}
+.grp{display:flex;width:100%}.grp button{flex:1;padding:0 6px;font-size:13px}
+.panel{padding:10px}main{gap:12px}
+.trk{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:8px 10px}.poss small{display:none}#st{grid-column:1/-1;grid-row:2;min-width:0}
+.tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;position:sticky;bottom:0;z-index:2;background:var(--p1);margin:10px -10px 0;padding:6px 10px 8px;border-top:1px solid var(--bd)}.btns{grid-column:1/-1;justify-self:center}#spd{justify-self:end}#spd button{padding:0 8px}
+.phase{gap:10px}.phase .n{font-size:24px;min-width:30px}#cap{font-size:15px}
+.hud span{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -156,7 +168,7 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <nav id="tabs" class="cards" aria-label="Situations"></nav>
 <main>
 <section class="panel">
-<div class="trk"><div class="poss"><i id="pi2"></i><span><b id="pt">PRO CLUBS</b> in possession</span></div><div id="st" aria-live="polite"></div><div class="clk"><span id="badge"></span><b id="clk">0:00.0</b></div></div>
+<div class="trk"><div class="poss"><i id="pi2"></i><span><b id="pt">PRO CLUBS</b><small> in possession</small></span></div><div id="st" aria-live="polite"></div><div class="clk"><span id="badge"></span><b id="clk">0:00.0</b></div></div>
 <div class="pw">
 <svg id="pitch" viewBox="-3 -3 113 74" role="img" aria-label="Animated pitch">
 <defs>
@@ -165,13 +177,14 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <marker id="mp" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker>
 <marker id="ms" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#e2b33c"/></marker>
 </defs>
-<g id="field"></g><rect id="zst" y="0" height="68" fill-opacity=".16"/>
+<g id="rot"><g id="field"></g><rect id="zst" y="0" height="68" fill-opacity=".16"/>
 <g id="zones"><rect x="99.5" y="24.84" width="5.5" height="18.32" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".45" stroke-width=".15" stroke-dasharray=".6 .4"/><text class="zt" x="102.25" y="23.6">TAP-IN</text><rect x="82" y="28" width="6.5" height="12" rx=".6" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".35" stroke-width=".15" stroke-dasharray=".6 .4"/><text class="zt" x="85.25" y="26.8">EDGE</text></g>
 <circle id="spot" r="2.7" fill="none" stroke="#fff" stroke-width=".22"/>
 <g id="arrows"></g><line id="opt"/><text id="optt">option</text><g id="toks"></g>
 <g><ellipse id="bsh" rx=".8" ry=".45" fill="#000" opacity=".4"/><circle id="ball" r=".72" fill="#fff" stroke="#0b0b0b" stroke-width=".16"/></g>
+</g>
 </svg>
-<div class="hud"><span id="hz"></span></div><div id="ban"></div>
+<div class="hud"><span id="hz"></span></div>
 </div>
 <div class="tr">
 <div class="btns">
@@ -412,11 +425,14 @@ for(const st of S.steps){const p=kf.at(-1),k={pos:{...p.pos,...(st.m||{})},own:p
 function toks(){let s='';for(const id in kf[0].pos){const us=id in P,nm=us?P[id][0]:S.opp[id][0],w=nm.length*.86+1.6;
 s+=`<g class="tok ${us?'us':'op'}" data-id="${id}">${S.hold.includes(id)?'<circle class="hold" r="3"/>':''}<circle class="b" r="1.85" fill="${us?'var(--us)':'var(--op)'}" stroke="#fff" stroke-width=".22"/><text class="num">${us?P[id][1]:''}</text><g class="plate" transform="translate(0 3.75)"><rect x="${-w/2}" y="-1.05" width="${w}" height="2.1" rx="1.05"/><text>${esc(nm)}</text></g></g>`}
 $('toks').innerHTML=s;els={};document.querySelectorAll('.tok').forEach(g=>els[g.dataset.id]=g);if(sel&&els[sel])els[sel].classList.add('sel')}
-function place(pos,bp,h,own){for(const id in pos)els[id].setAttribute('transform',`translate(${pos[id][0].toFixed(2)} ${pos[id][1].toFixed(2)})`);
+function place(pos,bp,h,own){for(const id in pos)els[id].setAttribute('transform',`translate(${pos[id][0].toFixed(2)} ${pos[id][1].toFixed(2)})${VERT?' rotate(90) scale(1.15)':''}`);
 $('bsh').setAttribute('cx',bp[0]);$('bsh').setAttribute('cy',bp[1]+.3);const b=$('ball');b.setAttribute('cx',bp[0]);b.setAttribute('cy',bp[1]-h*.6);b.setAttribute('r',.72+h*.09);
 const sp=$('spot');if(own){sp.style.display='';sp.setAttribute('cx',pos[own][0]);sp.setAttribute('cy',pos[own][1])}else sp.style.display='none';
 const o=$('opt'),ot=$('optt'),show=own&&own in P&&own!=='esc'&&own!=='mint';o.style.display=ot.style.display=show?'':'none';
-if(show){const e=pos.esc;o.setAttribute('x1',bp[0]);o.setAttribute('y1',bp[1]);o.setAttribute('x2',e[0]);o.setAttribute('y2',e[1]);ot.setAttribute('x',(bp[0]+e[0])/2);ot.setAttribute('y',(bp[1]+e[1])/2-.8)}}
+if(show){const e=pos.esc;o.setAttribute('x1',bp[0]);o.setAttribute('y1',bp[1]);o.setAttribute('x2',e[0]);o.setAttribute('y2',e[1]);const ox=(bp[0]+e[0])/2,oy=(bp[1]+e[1])/2-.8;ot.setAttribute('x',ox);ot.setAttribute('y',oy);ot.setAttribute('transform',VERT?`rotate(90 ${ox} ${oy})`:'')}}
+let VERT=false;const mqV=matchMedia('(max-width:680px)');
+function setVert(){VERT=mqV.matches;svg.setAttribute('viewBox',VERT?'-3 -3 74 111':'-3 -3 113 74');$('rot').setAttribute('transform',VERT?'translate(0 105) rotate(-90)':'');document.querySelectorAll('.zt').forEach(z=>z.setAttribute('transform',VERT?`rotate(90 ${z.getAttribute('x')} ${z.getAttribute('y')})`:''))}
+setVert();mqV.addEventListener('change',()=>{setVert();if(S){if(j>=0)frame();else stat()}});
 function shorten(p,q,a,b){const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[[p[0]+dx/L*a,p[1]+dy/L*a],[q[0]-dx/L*b,q[1]-dy/L*b],L]}
 function zig(p,q){const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),n=Math.max(4,Math.round(L/1.4)),nx=-dy/L*.55,ny=dx/L*.55,pts=[];for(let k=0;k<=n;k++){const f=k/n,o=k===0||k===n?0:(k%2?1:-1);pts.push(`${(p[0]+dx*f+nx*o).toFixed(2)},${(p[1]+dy*f+ny*o).toFixed(2)}`)}return pts.join(' ')}
 function arr(k,op){const a=kf[k],b=kf[k+1],st=S.steps[k];let s='';
@@ -438,7 +454,6 @@ $('pi').setAttribute('d',play?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');$('p
 $('prev').disabled=i===0&&j<0;$('next').disabled=i>=n;
 [...$('steps').children].forEach((li,k)=>li.className=k===cur?'on':(k<cur?'done':''));
 $('badge').textContent=cur<0?'KICK-OFF':goal?(S.def?'BALL WON':'GOAL'):`STEP ${cur+1} / ${n}`;
-const bn=$('ban');if(goal){bn.textContent=S.def?`BALL WON · ${P[S.win][0]}`:`GOAL · ${M.scorer}`;bn.className=S.def?'show won':'show'}else bn.className=S.def?'won':'';
 const ch=cur>=0?ctlHtml(INF[cur]):'';if($('ctl').dataset.h!==ch+plat){$('ctl').dataset.h=ch+plat;$('ctl').innerHTML=ch?'<span class="ph2">ON THE PAD</span>'+ch:''}
 $('pn').innerHTML=cur<0?'0<small>Set-up</small>':`${cur+1}<small>of ${n}</small>`;
 const c=cur<0?S.sum:S.steps[cur].t;if(c!==lastCap){lastCap=c;const e=$('cap');e.textContent=c;e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}
@@ -449,7 +464,7 @@ function setPlat(p){plat=p;document.querySelectorAll('#plat button').forEach(b=>
 function setOpts(){svg.classList.toggle('nolab',!opts.lab);svg.classList.toggle('noopt',!opts.opt);svg.classList.toggle('nohold',!opts.hold);svg.classList.toggle('nozone',!opts.zone);document.querySelectorAll('.tg button').forEach(b=>b.setAttribute('aria-pressed',!!opts[b.dataset.t]))}
 function setSpd(v){spd=v;document.querySelectorAll('#spd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
 function jump(n){play=false;j=-1;i=n;stat();ui()}
-function load(k,step=0,auto=!RM){si=k;S=SC[k];tabs(G(S));build();toks();T0=[0];S.steps.forEach(x=>T0.push(T0.at(-1)+x.d));FB=S.steps.findIndex(x=>x.b);INF=S.steps.map((x,n)=>info(n));M=meta(S);trkKey='';$('ban').className='';i=Math.min(step,S.steps.length);j=-1;t=0;wait=.5;play=auto;
+function load(k,step=0,auto=!RM){si=k;S=SC[k];tabs(G(S));build();toks();T0=[0];S.steps.forEach(x=>T0.push(T0.at(-1)+x.d));FB=S.steps.findIndex(x=>x.b);INF=S.steps.map((x,n)=>info(n));M=meta(S);trkKey='';i=Math.min(step,S.steps.length);j=-1;t=0;wait=.5;play=auto;
 const m=meta(S),z=Z[S.z];$('sn').textContent=S.name;$('ss').textContent=S.sum;$('hz').textContent=z[0];
 $('stats').innerHTML=(S.def?[[m.time.toFixed(1)+'s','To win it back'],[P[S.win][0],'Ball won by'],[m.moved,'Of ours involved'],[Object.keys(S.opp).length,'Opponents shown']]:[[m.passes,'Passes'],[m.us,'Players on the ball'],[m.time.toFixed(1)+'s','Move length'],[m.scorer,'Scored by']]).map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
 $('steps').innerHTML=S.steps.map((s,n)=>{const f=INF[n];return`<li tabindex="0"><div class="ev"><time>${clk(T0[n]).slice(0,-2)}</time><em class="${f.cl}">${f.ev}</em></div>${esc(s.t)}${f.c?`<div class="ctl">${ctlHtml(f)}</div>`:''}</li>`}).join('');
