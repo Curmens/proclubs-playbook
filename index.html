@@ -158,6 +158,8 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 .cards button{width:auto;min-height:36px;padding:0 12px;border-radius:18px;display:flex;align-items:center}.cards em,.cards small{display:none}.cards b{font-size:13px;font-weight:500;white-space:nowrap}
 .cards button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);box-shadow:none}.cards button[aria-pressed=true] b{color:var(--bg);font-weight:600}
 }
+#film{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;margin-left:auto;margin-right:14px;border:1px solid var(--bd);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;align-self:center}#film:hover{border-color:var(--bd2)}#film svg{width:14px;height:14px;fill:currentColor}
+@media(max-width:680px){#film{width:40px;height:40px;padding:0;justify-content:center;margin-right:4px}#film span{display:none}}
 </style>
 </head>
 <body>
@@ -168,6 +170,7 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <div><div class="eyebrow">EA FC · Pro Clubs · Playbook</div><h1>High press 3-4-1-2</h1>
 <div class="chips"><span class="chip">LDM / RDM</span><span class="chip">High line</span><span class="chip" id="nsc"></span></div></div>
 </div>
+<a id="film" href="match.html" aria-label="Match film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Match film</span></a>
 <button class="ib" id="menu" aria-label="Display settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h11v2H3zm15 0h3v2h-3zM14 4h2v6h-2zM3 16h4v2H3zm8 0h10v2H11zM7 14h2v6H7z"/></svg></button>
 <div class="hr"><div class="seg" id="plat" role="group" aria-label="Controller"><button data-p="ps" aria-pressed="true">PlayStation</button><button data-p="xb">Xbox</button></div>
 <div class="tg" role="group" aria-label="Show on pitch">
