@@ -146,6 +146,18 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 .phase{gap:10px}.phase .n{font-size:24px;min-width:30px}#cap{font-size:15px}
 .hud span{font-size:11px}
 }
+
+#menu{display:none}
+@media(max-width:680px){
+.top{flex-wrap:wrap;align-items:center;gap:0;padding:10px 0;margin-bottom:10px}
+.brand{flex:1;gap:10px}.brand .eyebrow,.brand .chips{display:none}.crest{width:30px;height:30px;font-size:12px}h1{font-size:19px;margin:0}
+#menu{display:grid;width:40px;min-height:40px;color:var(--mut)}#menu[aria-expanded=true]{color:var(--ink);background:var(--p2);border-color:var(--bd)}
+.hr{display:none}.top.open .hr{display:flex;flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:10px 0 0;width:100%;border-top:1px solid var(--bd)}.top.open .tg{flex:1 1 100%;flex-wrap:wrap}
+.grp{margin-bottom:8px}.grp button{min-height:36px;font-size:12.5px}.grp button small{display:none}
+.cards{gap:6px;padding-bottom:10px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.cards button{width:auto;min-height:36px;padding:0 12px;border-radius:18px;display:flex;align-items:center}.cards em,.cards small{display:none}.cards b{font-size:13px;font-weight:500;white-space:nowrap}
+.cards button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);box-shadow:none}.cards button[aria-pressed=true] b{color:var(--bg);font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -156,6 +168,7 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <div><div class="eyebrow">EA FC · Pro Clubs · Playbook</div><h1>High press 3-4-1-2</h1>
 <div class="chips"><span class="chip">LDM / RDM</span><span class="chip">High line</span><span class="chip" id="nsc"></span></div></div>
 </div>
+<button class="ib" id="menu" aria-label="Display settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h11v2H3zm15 0h3v2h-3zM14 4h2v6h-2zM3 16h4v2H3zm8 0h10v2H11zM7 14h2v6H7z"/></svg></button>
 <div class="hr"><div class="seg" id="plat" role="group" aria-label="Controller"><button data-p="ps" aria-pressed="true">PlayStation</button><button data-p="xb">Xbox</button></div>
 <div class="tg" role="group" aria-label="Show on pitch">
 <button data-t="lab" aria-pressed="true" style="--c:#fff">Name plates</button>
@@ -484,10 +497,11 @@ pc.querySelector('button').onclick=()=>card(null);pc.classList.add('show')}
 $('lu').innerHTML=Object.keys(P).sort((a,b)=>P[a][1]-P[b][1]).map(id=>`<tr data-id="${id}" tabindex="0"><td><span class="nb">${P[id][1]}</span></td><td><b>${esc(P[id][0])}</b></td><td>${R[id][0]}</td><td>${R[id][1]}</td><td>${R[id][2].map(x=>`<span class="pl">${x}</span>`).join('')}</td></tr>`).join('');
 document.querySelectorAll('#lu tr').forEach(r=>{r.onclick=()=>{card(r.dataset.id);$('pc').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}});
 $('ckeys').innerHTML=[['call','Call for the pass'],['callt','Ask for a through ball'],['through','Through ball'],['lthrough','Lofted through ball'],['cross','Cross or lob pass'],['shot','Shoot, header at goal'],['sprint','Sprint'],['jockey','Jockey'],['tackle','Standing tackle'],['rush','Keeper rush out']].map(([k,l])=>`<dt>${l}</dt><dd>${kb(k)}</dd>`).join('');
+$('menu').onclick=()=>{const o=document.querySelector('.top').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#plat button').forEach(b=>b.onclick=()=>{setPlat(b.dataset.p);save();ui()});
 $('toks').addEventListener('click',e=>{const g=e.target.closest('.tok');if(g)card(g.dataset.id===sel?null:g.dataset.id)});
 const nA=SC.filter(s=>G(s)==='att').length,nD=SC.filter(s=>G(s)==='def').length,nS=SC.filter(s=>G(s)==='set').length;$('nsc').textContent=`${nA} attacking · ${nD} defending · ${nS} set pieces`;
-$('grp').innerHTML=`<button data-g="att">Attacking (${nA})</button><button data-g="def">Defending (${nD})</button><button data-g="set">Set pieces (${nS})</button>`;
+$('grp').innerHTML=`<button data-g="att">Attacking<small> (${nA})</small></button><button data-g="def">Defending<small> (${nD})</small></button><button data-g="set">Set pieces<small> (${nS})</small></button>`;
 let shown=null;function tabs(g){if(shown===g)return;shown=g;$('tabs').innerHTML=SC.map((s,k)=>[s,k]).filter(([s])=>G(s)===g).map(([s,k])=>{const m=meta(s),z=Z[s.z];return`<button data-k="${k}"><em>${z[0]}</em><b>${esc(s.name)}</b><small><span>${m.n} steps</span>${s.def?`<span>won by ${esc(P[s.win][0])}</span>`:`<span>${m.passes} passes</span>`}<span>${m.time.toFixed(1)}s</span></small></button>`}).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{load(+b.dataset.k);b.scrollIntoView({block:'nearest',inline:'nearest',behavior:RM?'auto':'smooth'})})}
 document.querySelectorAll('#grp button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(G(S)!==g)load(SC.findIndex(s=>G(s)===g))});
