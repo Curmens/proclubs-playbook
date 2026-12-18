@@ -199,6 +199,19 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 .lnk{border:1px solid var(--bd);background:var(--p2);color:var(--ink);border-radius:5px;padding:5px 9px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 @media(max-width:1020px){.mecols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.mecols{grid-template-columns:minmax(0,1fr)}.mep{grid-template-columns:auto minmax(0,1fr)}.mep a{grid-column:1/-1;text-align:center}}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.tools[hidden],.tools button[hidden]{display:none}
+.tools button{display:inline-flex;align-items:center;gap:6px;min-height:32px;border:1px solid var(--bd);background:var(--p1);color:var(--ink);border-radius:5px;padding:0 10px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.tools button svg{width:15px;height:15px;fill:currentColor}.tools button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}.tools .sp{flex:1}
+.tools.sub{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--p2)}.tools .seg2{display:flex;gap:4px}
+.tools .sw{display:flex;gap:6px;margin:0 6px}.tools .sw button{width:24px;min-height:24px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.2)}.tools .sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #2563eb;background:var(--c)}
+.tools .hint{font-size:12.5px;color:var(--mut)}
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}.pw.drawing #ink{pointer-events:auto;cursor:crosshair;touch-action:none}
+#pitch.moving{touch-action:none}#pitch.moving .tok{cursor:grab}#pitch.moving .tok .plate{display:block}
+#hll{stroke:#2aa6b8;stroke-width:.35;stroke-dasharray:1 .7}#hlh{fill:#2aa6b8;cursor:ew-resize}#hlt{fill:#fff;font:700 1.5px Inter,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.panel.fsm{position:fixed;inset:0;z-index:100;border-radius:0;border:0;overflow:auto;margin:0;padding:12px 16px;display:flex;flex-direction:column;background:var(--bg)}
+.panel.fsm .pw{align-self:center;width:min(100%,calc((100vh - 300px)*113/74))}.panel.fsm .stats,.panel.fsm .key{display:none}
+body.fsb{overflow:hidden}.panel.fsm>*{flex-shrink:0}.pw.drawing,#pitch.moving{user-select:none;-webkit-user-select:none}
+@media(max-width:680px){.panel.fsm{padding:8px}.panel.fsm .pw{width:min(100%,calc((100vh - 320px)*74/111))}.tools button{min-height:36px}#tFs span{display:none}}
 </style>
 </head>
 <body>
@@ -227,6 +240,9 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <main>
 <section class="panel">
 <div class="trk"><div class="poss"><i id="pi2"></i><span><b id="pt">PRO CLUBS</b><small> in possession</small></span></div><div id="st" aria-live="polite"></div><div class="clk"><span id="badge"></span><b id="clk">0:00.0</b></div></div>
+<div class="tools" id="tools"><button id="tDraw" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>Draw</button><button id="tMove" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2l3 3h-2v4h-2V5H9zm0 20l-3-3h2v-4h2v4h2zM2 12l3-3v2h4v2H5v2zm20 0l-3 3v-2h-4v-2h4V9z"/></svg>Move players</button><button id="tReset" hidden>Reset moves</button><span class="sp"></span><button id="tFs" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg><span>Full screen</span></button></div>
+<div class="tools sub" id="dtools" hidden><div class="seg2"><button data-tool="pen" aria-pressed="true">Pen</button><button data-tool="hl" aria-pressed="false">Highlighter</button><button data-tool="arrow" aria-pressed="false">Arrow</button></div><div class="sw"><button data-c="#ffd400" aria-pressed="true" style="--c:#ffd400" aria-label="Yellow"></button><button data-c="#ff4d57" aria-pressed="false" style="--c:#ff4d57" aria-label="Red"></button><button data-c="#ffffff" aria-pressed="false" style="--c:#fff" aria-label="White"></button><button data-c="#4f8bff" aria-pressed="false" style="--c:#4f8bff" aria-label="Blue"></button></div><button id="tUndo">Undo</button><button id="tClear">Clear</button></div>
+<div class="tools sub" id="mtools" hidden><span class="hint">Pause on a step, then drag any player. Drag the dashed line to move the back 3 together. Changes carry into the later steps.</span></div>
 <div class="pw">
 <svg id="pitch" viewBox="-3 -3 113 74" role="img" aria-label="Animated pitch">
 <defs>
@@ -239,11 +255,11 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <g id="rot"><g id="field"></g><rect id="zst" y="0" height="68" fill-opacity=".16"/>
 <g id="zones"><rect x="99.5" y="24.84" width="5.5" height="18.32" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".45" stroke-width=".15" stroke-dasharray=".6 .4"/><text class="zt" x="102.25" y="23.6">TAP-IN</text><rect x="82" y="28" width="6.5" height="12" rx=".6" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".35" stroke-width=".15" stroke-dasharray=".6 .4"/><text class="zt" x="85.25" y="26.8">EDGE</text></g>
 <circle id="spot" r="2.7" fill="none" stroke="#fff" stroke-width=".22"/>
-<g id="arrows"></g><line id="opt"/><text id="optt">option</text><g id="errs"></g><g id="toks"></g>
+<g id="arrows"></g><line id="opt"/><text id="optt">option</text><g id="errs"></g><g id="hline" style="display:none"><line id="hll" y1="-1" y2="69"/><rect id="hlh" y="-2.6" width="12" height="2.6" rx=".5"/><text id="hlt" y="-.9">LINE</text></g><g id="toks"></g>
 <g><ellipse id="bsh" rx=".8" ry=".45" fill="#000" opacity=".4"/><circle id="ball" r=".72" fill="#fff" stroke="#0b0b0b" stroke-width=".16"/></g>
 </g>
 </svg>
-<canvas id="cv3" aria-label="3D view of the move"></canvas>
+<canvas id="cv3" aria-label="3D view of the move"></canvas><canvas id="ink" aria-hidden="true"></canvas>
 <div class="hud"><span id="hz"></span><div class="vw"><div class="vseg" id="view" role="group" aria-label="View"><button data-v="2d" aria-pressed="true">Board</button><button data-v="3d" aria-pressed="false">3D</button></div></div></div>
 <div class="vseg" id="cams" role="group" aria-label="Camera"><button data-c="me" hidden>Me</button><button data-c="auto" aria-pressed="true">Auto</button><button data-c="tv">TV</button><button data-c="high">High</button><button data-c="behind">Behind</button><button data-c="goal">Goal</button></div>
 </div>
@@ -338,7 +354,7 @@ kata:{ip:['Run in behind off the centre-back’s shoulder.','Through on goal: dr
  dont:['Never go before CAM’s touch (offside).','Never shoot when the keeper has committed.']}
 };
 const BASE={mint:[8,34],khay:[38,20],woman:[34,34],zaam:[38,48],eric:[50,28],baron:[47,40],malik:[64,9],curt:[64,59],esc:[66,34],kby:[80,30],kata:[80,39]};
-const Z={R:['RIGHT WING'],L:['LEFT WING'],C:['CENTRAL'],T:['TRANSITION'],B:['BUILD-UP'],P:['COUNTER-PRESS'],Q:['RECOVERY'],H:['HIGH LINE'],L2:['LEFT SIDE'],K:['CORNER'],F:['FREE KICK'],DK:['DEFENDING CORNER']};
+const Z={R:['RIGHT WING'],L:['LEFT WING'],C:['CENTRAL'],T:['TRANSITION'],B:['BUILD-UP'],P:['COUNTER-PRESS'],Q:['RECOVERY'],H:['HIGH LINE'],L2:['LEFT SIDE'],K:['CORNER'],F:['FREE KICK'],DK:['DEFENDING CORNER'],X:['DEFENDING CROSSES'],M:['MIDFIELD SCREEN']};
 const G=s=>s.g||(s.def?'def':'att');
 const R={mint:['GK','Sweeper Keeper',['Rush Out','Far Throw','Footwork']],zaam:['RCB','Defender',['Anticipate','Aerial','Block']],malik:['LM','Inside Forward',['Technical','Trickster','Quick Step']],khay:['LCB','Ball-Playing Defender',['Long Ball Pass','Anticipate','Block']],woman:['CB','Defender',['Intercept','Aerial','Anticipate']],eric:['LDM','Deep-Lying Playmaker',['Pinged Pass','Relentless','Intercept']],curt:['RM','Wide Playmaker',['Whipped Pass','First Touch','Tiki Taka']],esc:['CAM','Playmaker',['Incisive Pass','Tiki Taka','Technical']],kby:['LS','False 9',['Aerial','Power Header','First Touch']],baron:['RDM','Holding',['Intercept','Anticipate','Block']],kata:['RS','Advanced Forward',['Rapid','Quick Step','Finesse Shot']]};
 const KEY={pass:['✕','A'],through:['△','Y'],lthrough:['L1 + △','LB + Y'],lob:['□','X'],cross:['□','X'],shot:['○','B'],clear:['○','B'],tackle:['○','B'],jockey:['L2','LT'],sprint:['R2','RT'],skill:['R-stick','R-stick'],rush:['△','Y'],call:['✕','A'],callt:['△','Y']};
@@ -364,7 +380,7 @@ return{ev,cl,c,who}}
 const ctlHtml=f=>f.c?`${f.who?`<b>${esc(P[f.who][0])}</b> `:''}${kb(f.c[0])} ${esc(f.c[1])}`:'';
 let trkKey='';
 function trk(poss,bp,shot,done,kicked,time){$('clk').textContent=clk(time);let st,team;
-if(done){st=S.def?'BALL WON':'GOAL';team=S.def?'us':'gl'}else if(shot){st='SHOT';team='gl'}
+if(done){st=S.fin||(S.def?'BALL WON':'GOAL');team=S.def||S.fin?'us':'gl'}else if(shot){st='SHOT';team='gl'}
 else if(S.g==='set'&&!kicked){st=S.def?'CORNER: THEIRS':Z[S.z][0];team=S.def?'op':'us'}
 else{team=poss in P?'us':'op';const x=bp[0];st=team==='us'?(x>=80?'DANGEROUS ATTACK':x>=52.5?'ATTACK':'BALL SAFE'):(x<=25?'DANGEROUS ATTACK':x<=52.5?'ATTACK':'BALL SAFE')}
 const key=st+team;if(key===trkKey)return;trkKey=key;const e=$('st');e.textContent=st;e.className=team==='us'?'':team;
@@ -524,7 +540,112 @@ steps:[
 {c:['jockey','Pick up your runner','baron','MARKING'],d:1.3,t:'LS guards the near post, CB and RCB hold the six-yard box. RDM, LCB, LDM and LM follow their runners. RS stays up for the counter.',m:{a1:[7,32.5],baron:[9,29.5],a2:[8,38],khay:[11,40],a3:[10,45],eric:[13,47],a4:[10,25.5],malik:[13,26]}},
 {d:1.3,t:'Inswinging cross toward the near post.',b:{to:'kby',k:'cross'}},
 {c:['clear','Headed clearance to CAM','kby','CLEARANCE'],d:1.1,t:'LS is first to it in his zone and heads it clear to CAM on the edge.',b:{to:'esc',k:'loft'},m:{esc:[18,36]}},
-{d:1.5,t:'CAM sends RS away on the counter.',b:{to:'kata',k:'loft'},m:{kata:[52,44]}}]}
+{d:1.5,t:'CAM sends RS away on the counter.',b:{to:'kata',k:'loft'},m:{kata:[52,44]}}]},
+{id:'gk-build',f:'mint',fin:'OUT OF THE PRESS',name:'Play out from the back',z:'B',sum:'Their two strikers press. GK goes wide to RCB, RDM drops to help, and the switch to LM gets us out of the press.',
+hold:['woman'],ball:'mint',start:{mint:[6,34],woman:[17,34],khay:[18,14],zaam:[18,54],eric:[30,28],baron:[30,40],malik:[44,6],curt:[44,62],esc:[46,34],kby:[60,30],kata:[60,39]},
+opp:{gk:['GK',[103,34]],st1:['ST',[26,30]],st2:['ST',[27,40]],am:['CM',[36,34]]},
+steps:[
+{c:['pass','Take a touch, look up','mint','SET-UP'],d:1.2,t:'Their two strikers press CB. GK takes a touch out of his feet and looks right.',m:{st1:[20,32],st2:[22,42],mint:[8,34]}},
+{d:1.2,t:'GK passes wide to RCB, who has split to the edge of the box near the touchline.',b:{to:'zaam',k:'pass'},m:{zaam:[16,58],st2:[18,48]}},
+{d:1.2,t:'Their striker jumps RCB. RDM drops into the space beside him for the next pass.',b:{to:'baron',k:'pass'},m:{baron:[26,46],st2:[16,54],am:[32,40]}},
+{d:1.6,t:'RDM turns and switches it long to LM, free on the far side.',b:{to:'malik',k:'loft'},m:{malik:[52,8],st1:[24,38]}},
+{d:1.3,t:'LM carries it into their half. Their front two are out of the game.',m:{malik:[64,10]}}]},
+{id:'rcb-step',f:'zaam',name:'RCB steps into midfield',z:'B',sum:'Their striker does not press RCB, so he carries it forward. Their CM has to step out, CAM is free, and RS gets in behind.',
+hold:['woman','khay'],ball:'woman',start:{zaam:[36,48],woman:[32,34],khay:[36,20],baron:[46,40],eric:[48,28],curt:[62,60],malik:[62,8],esc:[64,34],kby:[78,30],kata:[78,39]},
+opp:{gk:['GK',[103,34]],st:['ST',[52,34]],lw:['LW',[60,52]],cm:['CM',[62,42]],cm2:['CM',[62,26]],dm:['DM',[70,34]],lb:['LB',[80,56]],lcb:['CB',[86,40]]},
+steps:[
+{d:1.2,t:'CB passes to RCB. Their striker stays central and does not press him.',b:{to:'zaam',k:'pass'},m:{st:[50,37]}},
+{c:['sprint','Step in with the ball','zaam','CARRY'],d:1.6,t:'Space in front of him: RCB carries it into midfield. RDM drops into his spot to cover.',m:{zaam:[52,48],baron:[40,46],lw:[57,52]}},
+{d:1.1,t:'Their CM has to step out to stop him. That leaves CAM free between the lines.',m:{zaam:[55,47],cm:[59,46],esc:[67,40]}},
+{d:1,t:'RCB plays it into CAM.',b:{to:'esc',k:'pass'}},
+{d:1.3,t:'CAM turns and slips RS in behind their full-back.',b:{to:'kata',k:'pass'},m:{kata:[90,47],lb:[84,52]}},
+{d:1.1,t:'RS drives into the box. LS attacks the six-yard box.',m:{kata:[97,43],kby:[99,33],gk:[102,38],lcb:[95,38]}},
+{d:.7,t:'Square pass past the keeper.',b:{to:'kby',k:'pass'}},
+{d:.6,t:'LS taps it in.',b:{to:[105,33],k:'shot'}}]},
+{id:'cb-cross',f:'woman',def:true,win:'woman',name:'Defend a cross',z:'X',sum:'Their winger gets free on our right. RCB blocks the cross, CB stays touch-tight on his striker and heads it clear to LM.',
+hold:['kby','kata'],ball:'w',start:{mint:[3,34],khay:[7,28],woman:[7,36],zaam:[8,44],baron:[14,38],eric:[16,30],malik:[20,14],curt:[20,56],esc:[30,34],kby:[44,30],kata:[46,40]},
+opp:{w:['W',[18,61]],st:['ST',[14,36]],st2:['ST',[16,27]],am:['AM',[24,42]],gk:['GK',[100,34]]},
+steps:[
+{c:['jockey','Pick up your striker','woman','MARKING'],d:1.3,t:'Their winger is free on our right. CB and LCB pick up their strikers, RCB goes out to block the cross.',m:{w:[11,62],zaam:[10,56],st:[9,37],st2:[10,28],woman:[6.5,38],khay:[6.5,29.5],baron:[14,42]}},
+{d:1.3,t:'The cross comes in toward the far post.',b:{to:'woman',k:'cross'},m:{st:[7,34.5],woman:[5.5,33]}},
+{d:1.3,t:'CB attacks the ball first and heads it out wide to LM.',b:{to:'malik',k:'loft'},m:{malik:[24,12]}},
+{d:1.1,t:'LM plays it inside to LDM. We are out.',b:{to:'eric',k:'pass'},m:{eric:[22,26]}}]},
+{id:'lcb-cover',f:'khay',def:true,win:'khay',name:'Cover behind LM',z:'L2',sum:'We lose it with LM high. Their winger runs into the space behind him. LCB slides out, the back line shifts across and LDM doubles up.',
+hold:['baron'],ball:'rb',start:{malik:[70,8],khay:[40,20],woman:[36,34],zaam:[40,48],eric:[54,26],baron:[50,40],curt:[62,58],esc:[68,34],kby:[82,30],kata:[82,40],mint:[16,34]},
+opp:{rb:['RB',[72,12]],rw:['W',[58,8]],st:['ST',[46,34]],cm:['CM',[60,24]],gk:['GK',[103,34]]},
+steps:[
+{d:1.2,t:'We lose it with LM high. Their full-back plays it straight down the line for their winger.',b:{to:'rw',k:'pass'},m:{rw:[54,8]}},
+{c:['jockey','Slide out, show him down the line','khay','COVER'],d:1.4,t:'LCB slides out to face him. CB and RCB shift across behind him, RDM fills the middle.',m:{khay:[44,11],woman:[38,25],zaam:[40,37],baron:[44,32],rw:[48,9],st:[41,29]}},
+{d:1.2,t:'He shows him down the line, not inside. LDM sprints back to double up.',m:{rw:[42,6],khay:[40,9],eric:[44,14]}},
+{d:.8,t:'Two against one: LCB wins it.',b:{to:'khay',k:'pass'}},
+{d:1,t:'Out to RDM in the middle. Go again.',b:{to:'baron',k:'pass'}}]},
+{id:'rdm-screen',f:'baron',def:true,win:'baron',name:'Screen and intercept',z:'M',sum:'Their CM looks for their AM between our lines. RDM stays in front of the back 3, steps into the lane, intercepts and plays forward.',
+hold:['woman'],ball:'cm',start:{baron:[44,38],eric:[50,26],woman:[34,34],khay:[38,22],zaam:[38,46],malik:[56,10],curt:[56,58],esc:[62,34],kby:[72,30],kata:[72,40],mint:[14,34]},
+opp:{cm:['CM',[58,31]],am:['AM',[46,44]],st:['ST',[40,30]],w:['W',[52,57]],gk:['GK',[103,34]]},
+steps:[
+{d:1.2,t:'Their CM looks for the pass into their AM between our lines.',m:{am:[45,43],cm:[56,33]}},
+{c:['jockey','Screen the passing lane','baron','SCREEN'],d:1.2,t:'RDM reads it and steps across into the lane. He does not follow the AM back into our defence.',m:{baron:[50,39]}},
+{d:.8,t:'The pass goes in. RDM intercepts it.',b:{to:'baron',k:'pass'},m:{baron:[51,38]}},
+{d:1.1,t:'First pass forward into CAM while their midfield is out of shape.',b:{to:'esc',k:'pass'},m:{esc:[64,36]}},
+{d:1.4,t:'CAM plays LS in.',b:{to:'kby',k:'pass'},m:{kby:[84,30]}}]},
+{id:'ldm-switch',f:'eric',name:'Switch when it is crowded',z:'C',sum:'RM is crowded out on the right. The ball goes back to RDM, LDM switches it first time to LM, and RS scores at the back post.',
+hold:['woman'],ball:'curt',start:{eric:[50,26],baron:[46,40],esc:[64,38],curt:[66,60],malik:[60,10],kby:[78,30],kata:[78,40],woman:[34,34],khay:[38,20],zaam:[38,48]},
+opp:{cm:['CM',[60,44]],cm2:['CM',[60,30]],dm:['DM',[68,38]],rw:['RW',[58,54]],lb:['LB',[78,56]],rb:['RB',[76,14]],rcb:['CB',[86,28]],lcb:['CB',[86,40]],gk:['GK',[103,34]]},
+steps:[
+{d:1.2,t:'RM is crowded out on the right. Three of them close him down.',m:{rw:[62,58],lb:[72,61],cm:[65,52],dm:[70,46]}},
+{d:1,t:'RM plays it back to RDM.',b:{to:'baron',k:'pass'}},
+{d:1,t:'RDM moves it on to LDM. Their whole midfield is still on the right.',b:{to:'eric',k:'pass'},m:{eric:[52,30],cm2:[61,37]}},
+{d:1.6,t:'LDM switches it first time to LM, alone on the left.',b:{to:'malik',k:'loft'},m:{malik:[70,10],rb:[78,16]}},
+{d:1.4,t:'LM attacks their full-back one against one. LS and RS attack the box.',m:{malik:[84,13],rb:[84,18],kby:[92,32],kata:[94,41],rcb:[92,29],lcb:[93,37]}},
+{d:.9,t:'LM drives it low across the box to the back post.',b:{to:'kata',k:'pass'},m:{kata:[99,41]}},
+{d:.6,t:'RS taps it in.',b:{to:[105,38],k:'shot'}}]},
+{id:'lm-hold',f:'malik',def:true,win:'malik',name:'Far wing-back holds',z:'T',sum:'Ball on the right, so LM holds near halfway. We lose it, they switch to their winger on our left, and LM is already there to stop the counter.',
+hold:['malik','baron'],ball:'curt',start:{curt:[84,60],esc:[80,46],kby:[88,34],kata:[88,42],eric:[66,36],baron:[56,40],malik:[56,12],khay:[42,22],woman:[38,34],zaam:[42,46],mint:[16,34]},
+opp:{lb:['LB',[88,57]],cm:['CM',[76,42]],rw:['RW',[66,12]],st:['ST',[52,32]],gk:['GK',[103,34]]},
+steps:[
+{c:['jockey','Hold near halfway','malik','HOLD'],d:1,t:'Ball on the right with RM. LM is the far wing-back, so he holds near halfway.',m:{curt:[87,60]}},
+{d:1,t:'RM’s cross is blocked and their CM picks it up.',b:{to:'cm',k:'pass'}},
+{d:1.4,t:'They switch it straight to their winger in the space on our left.',b:{to:'rw',k:'loft'},m:{rw:[61,12]}},
+{c:['jockey','Jockey, stay goal-side','malik','DELAY'],d:1.2,t:'LM is already there. He jockeys and stops the counter before it starts.',m:{malik:[57,12],rw:[59.5,13]}},
+{d:.7,t:'LM wins it.',b:{to:'malik',k:'pass'}},
+{d:1,t:'Into LDM. Keep the ball.',b:{to:'eric',k:'pass'}}]},
+{id:'rm-early',f:'curt',name:'Early cross from deep',z:'R',sum:'RM gets it early on the right and whips it in before their centre-backs are set. LS gets across his marker at the near post.',
+hold:['malik','baron'],ball:'esc',start:{curt:[68,60],esc:[70,42],kby:[82,32],kata:[82,40],malik:[62,10],eric:[56,30],baron:[50,40]},
+opp:{lb:['LB',[78,56]],rcb:['CB',[88,30]],lcb:['CB',[88,40]],rb:['RB',[84,16]],dm:['DM',[74,36]],gk:['GK',[103,34]]},
+steps:[
+{d:1,t:'CAM finds RM early on the right.',b:{to:'curt',k:'pass'},m:{curt:[70,61]}},
+{c:['cross','Whip it in early','curt','EARLY CROSS'],d:1.2,t:'Their defence is still running back. LS and RS attack the space between the centre-backs and the keeper.',m:{kby:[94,34],kata:[92,43],rcb:[94,31],lcb:[94,40],lb:[76,58]}},
+{d:1.4,t:'RM whips it in first time from deep, in front of their centre-backs.',b:{to:'kby',k:'cross'},m:{kby:[97,36],gk:[103,35],rcb:[96,33]}},
+{d:.6,t:'LS gets across his marker and flicks it in.',b:{to:[105,32],k:'shot'}}]},
+{id:'cam-rebound',f:'esc',name:'Edge of the box rebound',z:'C',sum:'LS heads at goal and the keeper parries it. CAM is on the edge, picks up the rebound and slides it to LM at the far post.',
+hold:['baron'],ball:'curt',start:{curt:[86,60],kby:[92,31],kata:[90,42],esc:[86,35],malik:[84,14],eric:[72,30],baron:[56,38]},
+opp:{gk:['GK',[103,34]],rcb:['CB',[96,29]],lcb:['CB',[96,40]],rb:['RB',[92,17]],lb:['LB',[90,54]],dm:['DM',[83,40]]},
+steps:[
+{d:1.2,t:'RM crosses to the near post. CAM holds the edge of the box.',b:{to:'kby',k:'cross'},m:{kby:[96,33],rcb:[97,30]}},
+{d:.7,t:'LS heads it at goal. The keeper parries it out.',b:{to:[101,33],k:'shot'},m:{gk:[103,33]}},
+{c:['pass','Control it, look up','esc','REBOUND'],d:1,t:'CAM is on the edge, exactly where he should be. The rebound falls to him.',b:{to:'esc',k:'pass'},m:{esc:[89,35],malik:[96,22],rb:[95,25]}},
+{d:1,t:'The keeper is down. CAM slides it to LM arriving at the far post.',b:{to:'malik',k:'pass'},m:{malik:[100,26]}},
+{d:.6,t:'LM taps it in.',b:{to:[105,30],k:'shot'}}]},
+{id:'ls-holdup',f:'kby',name:'Hold it up, lay it off',z:'B',sum:'CB goes long into LS. He holds off his centre-back and lays it off to CAM, who plays RS into the gap. LS spins and taps in.',
+hold:['baron','woman'],ball:'woman',start:{woman:[36,34],kby:[66,32],kata:[68,42],esc:[56,36],eric:[48,28],baron:[46,40],malik:[58,10],curt:[58,58]},
+opp:{rcb:['CB',[70,31]],lcb:['CB',[72,45]],dm:['DM',[60,30]],cm:['CM',[56,24]],rb:['RB',[70,14]],lb:['LB',[70,54]],gk:['GK',[103,34]]},
+steps:[
+{d:1.6,t:'CB plays it long into LS. Their centre-back is tight behind him.',b:{to:'kby',k:'loft'},m:{kby:[66,33],rcb:[68.3,33]}},
+{c:['jockey','Hold L2 to shield the ball','kby','HOLD-UP'],d:1.2,t:'LS holds him off with his body and waits. CAM runs toward him for the lay-off.',m:{esc:[61,37]}},
+{d:.8,t:'Lay-off first time to CAM.',b:{to:'esc',k:'pass'}},
+{d:1.4,t:'CAM plays RS in behind. Their centre-back followed LS, so the gap is huge.',b:{to:'kata',k:'pass'},m:{kata:[86,40],lcb:[81,44]}},
+{d:1.3,t:'RS drives at goal. LS spins and sprints into the box.',m:{kata:[97,40],kby:[98,30],gk:[102,38],lcb:[92,43],rcb:[93,35]}},
+{d:.7,t:'Square pass past the keeper.',b:{to:'kby',k:'pass'}},
+{d:.6,t:'LS taps it in.',b:{to:[105,32],k:'shot'}}]},
+{id:'rs-channel',f:'kata',name:'Run the channel',z:'C',sum:'RS runs into the channel between their centre-back and full-back. CAM lofts it in, the centre-back follows him out, and RS cuts it back for LS.',
+hold:['malik','baron'],ball:'esc',start:{eric:[54,30],esc:[66,36],kata:[80,42],kby:[80,30],curt:[66,60],malik:[60,10],baron:[48,40]},
+opp:{lcb:['CB',[84,40]],rcb:['CB',[84,29]],lb:['LB',[80,54]],rb:['RB',[80,14]],dm:['DM',[72,38]],gk:['GK',[102,34]]},
+steps:[
+{c:['callt','Run the channel, ask for it','kata','RUN'],d:1.3,t:'RS runs into the right channel, between their centre-back and full-back.',m:{kata:[88,51],lcb:[86,46],lb:[82,57]}},
+{d:1.4,t:'CAM lofts it into the channel.',b:{to:'kata',k:'loft'},m:{kata:[92,53],lcb:[90,50]}},
+{d:1.3,t:'Their centre-back followed RS out wide. LS and CAM attack the space he left.',m:{kata:[97,50],kby:[98,38],esc:[90,32],rcb:[96,32],gk:[103,38]}},
+{d:.8,t:'RS cuts it back to LS.',b:{to:'kby',k:'pass'}},
+{d:.6,t:'LS taps it in.',b:{to:[105,36],k:'shot'}}]}
 ];
 const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,svg=$('pitch'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 {let s='';for(let k=0;k<14;k++)s+=`<rect x="${k*7.5}" y="0" width="7.5" height="68" fill="${k%2?'#2f6a3f':'#336f43'}"/>`;
@@ -567,10 +688,33 @@ recover:[[2,'zaam',[55.5,58.5],'RCB dives in. One touch past him and their winge
 'defend-corner':[[0,'kata',[13,40],'RS drops back to defend. No outlet, so every clearance comes straight back.','RS stays up on halfway for the counter.'],
  [0,'baron',[12,28],'RDM watches the ball and loses his runner, who gets goal-side.','Stay touch-tight and goal-side of your runner.']]
 };
+Object.assign(ERR,{
+'gk-build':[[1,'zaam',[22,50],'RCB does not split wide. The pass goes into a crowd and their striker steals it.','Split to the edge of the box, near the touchline.'],
+ [2,'baron',[34,40],'RDM stays too far up. RCB has no pass and gets trapped on the line.','Drop next to RCB to give him the angle.']],
+'rcb-step':[[1,'baron',[50,40],'RDM goes forward as well. If we lose it, the space RCB left is empty.','When RCB steps in, RDM drops into his spot.'],
+ [2,'esc',[62,34],'CAM stays behind their CM. RCB has nobody to pass to.','Move into the space the CM left.']],
+'cb-cross':[[0,'woman',[10,40],'CB watches the ball and lets his striker run off his shoulder.','Stay touch-tight, between the striker and goal.'],
+ [0,'zaam',[9,46],'RCB stays narrow. Their winger has all the time he wants to cross.','Get out and block the cross.']],
+'lcb-cover':[[1,'khay',[38,20],'LCB stays in the middle. Their winger runs into the space behind LM unchallenged.','Slide out to meet him on the side.'],
+ [1,'woman',[34,34],'CB does not shift across. LCB goes out and leaves a hole beside him.','When LCB slides out, CB and RCB shift across.']],
+'rdm-screen':[[1,'baron',[42,45],'RDM follows the AM back into our defence. The pass into him is open and he turns.','Stay in front of the back 3 and block the lane.'],
+ [1,'eric',[58,30],'LDM jumps their CM as well. Now both midfielders are past the ball.','Only one of us steps out. The other screens.']],
+'ldm-switch':[[0,'eric',[62,46],'LDM joins the crowd on the right. Nobody is free for the switch.','Stay on the far side of the ball, ready to switch it.'],
+ [3,'eric',[56,34],'LDM takes three touches. Their midfield shifts across and the switch is gone.','Switch it first time.']],
+'lm-hold':[[0,'malik',[78,14],'LM pushes up too. When we lose it, their winger is behind him with nobody near.','Ball on the right: hold near halfway.']],
+'rm-early':[[1,'curt',[84,61],'RM takes it to the byline. By then the centre-backs are set and the cross is easy to defend.','Cross early, before they are set.'],
+ [1,'kata',[94,36],'RS runs to the same spot as LS. One defender marks both.','Split: LS near post, RS far post.']],
+'cam-rebound':[[2,'esc',[96,36],'CAM runs into the six-yard box with everyone else. The rebound falls to nobody.','Hold the edge of the box.'],
+ [3,'malik',[86,14],'LM stays wide. Nobody is at the far post.','Always arrive at the far post.']],
+'ls-holdup':[[1,'kby',[72,31],'LS turns into the centre-back and loses it.','Back to goal: hold it up and lay it off.'],
+ [1,'esc',[54,38],'CAM stays too far away. LS has no lay-off and gets crowded out.','Get within five metres of LS.']],
+'rs-channel':[[0,'kata',[86,42],'RS stays central next to LS. Both strikers are marked and the channel is empty.','Split: one striker runs the channel.'],
+ [2,'kby',[90,31],'LS waits outside the box. The cut-back has nobody to find.','Attack the six-yard box when RS gets into the channel.']]
+});
 const errsFor=c=>(ERR[S.id]||[]).filter(e=>e[0]===c);
 const TPL_A=[['GK',102,34],['RB',86,14],['CB',90,28],['CB',90,40],['LB',86,54],['CM',76,24],['DM',78,34],['CM',76,44],['RW',62,12],['ST',58,34],['LW',62,56]];
 const TPL_D=[['GK',100,34],['RB',70,12],['CB',72,28],['CB',72,40],['LB',70,56],['CM',56,26],['DM',60,34],['CM',56,42],['RW',40,12],['ST',38,34],['LW',40,56]];
-let EXN={};
+let EXN={},EDIT={};
 const onm=id=>id in P?P[id][0]:S.opp[id]?S.opp[id][0]:EXN[id]||'';
 function segD(q,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/L2)),px=a[0]+dx*u,py=a[1]+dy*u;return[Math.hypot(q[0]-px,q[1]-py),q[0]-px,q[1]-py]}
 function addExtras(){EXN={};if(!opts.all||Object.keys(S.opp).length>=11)return;const T=S.def?TPL_D:TPL_A;
@@ -603,12 +747,12 @@ function profile(){const box=$('mep');if(!ME){box.classList.remove('show');retur
  ${mis.length?`<div class="memis"><div class="ph">YOUR COMMON MISTAKES · TAP TO SEE THEM ON THE PITCH</div><div class="row">${mis.map(([k,e],n)=>`<button data-n="${n}"><i>${esc(SC[k].name)}</i>${esc(e[3])}</button>`).join('')}</div></div>`:''}
  <p class="fine">Your player has the gold ring. Gold <b style="color:#e2b33c">YOUR JOB</b> boxes under each step tell you what to do. In 3D, the <b>Me</b> camera follows you.</p>`;
  box.querySelectorAll('.memis button').forEach(b=>b.onclick=()=>{const[k,e]=mis[+b.dataset.n];if(!opts.err){opts.err=true;setOpts()}load(k,0,false);jump(e[0]+1);document.querySelector('.panel .pw')?.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})})}
-function build(){const pos={...BASE,...S.start};for(const k in S.opp)pos[k]=S.opp[k][1];const a={pos,own:S.ball};a.bp=S.bp||off(pos[a.own]);kf=[a];
-for(const st of S.steps){const p=kf.at(-1),k={pos:{...p.pos,...(st.m||{})},own:p.own};let bp=null;if(st.b){if(typeof st.b.to==='string')k.own=st.b.to;else{k.own=null;bp=st.b.to}}k.bp=bp||(st.b?off(k.pos[k.own]):k.own?[p.bp[0]+k.pos[k.own][0]-p.pos[k.own][0],p.bp[1]+k.pos[k.own][1]-p.pos[k.own][1]]:p.bp);kf.push(k)}addExtras()}
+function build(){const ED=EDIT[S.id]||{};const pos={...BASE,...S.start};for(const k in S.opp)pos[k]=S.opp[k][1];for(const id in ED[0]||{})if(id in pos)pos[id]=ED[0][id];const a={pos,own:S.ball};a.bp=S.bp||off(pos[a.own]);kf=[a];
+for(const st of S.steps){const p=kf.at(-1),k={pos:{...p.pos,...(st.m||{})},own:p.own};for(const id in ED[kf.length]||{})if(id in k.pos)k.pos[id]=ED[kf.length][id];let bp=null;if(st.b){if(typeof st.b.to==='string')k.own=st.b.to;else{k.own=null;bp=st.b.to}}k.bp=bp||(st.b?off(k.pos[k.own]):k.own?[p.bp[0]+k.pos[k.own][0]-p.pos[k.own][0],p.bp[1]+k.pos[k.own][1]-p.pos[k.own][1]]:p.bp);kf.push(k)}addExtras();for(let n=0;n<kf.length;n++)for(const id in ED[n]||{})if(id in EXN)for(let q=n;q<kf.length&&(q===n||!(ED[q]&&ED[q][id]));q++)kf[q].pos[id]=ED[n][id]}
 function toks(){let s='';for(const id in kf[0].pos){const us=id in P,nm=onm(id),w=nm.length*.86+1.6;
 s+=`<g class="tok ${us?'us':'op'}${id in EXN?' ex':''}${id===ME?' me':''}" data-id="${id}">${id===ME?'<circle class="mer" r="3.4"/>':''}${S.hold.includes(id)?'<circle class="hold" r="3"/>':''}<circle class="b" r="1.85" fill="${us?'var(--us)':'var(--op)'}" stroke="#fff" stroke-width=".22"/><text class="num">${us?P[id][1]:''}</text><g class="plate" transform="translate(0 3.75)"><rect x="${-w/2}" y="-1.05" width="${w}" height="2.1" rx="1.05"/><text>${esc(nm)}</text></g></g>`}
 $('toks').innerHTML=s;els={};document.querySelectorAll('.tok').forEach(g=>els[g.dataset.id]=g);if(sel&&els[sel])els[sel].classList.add('sel')}
-function place(pos,bp,h,own,vel,tm,w,cur){SNAP={pos,bp,h,own,vel:vel||{},tm:tm||0,w:w??(own?1:0),cur:cur??-1};
+function place(pos,bp,h,own,vel,tm,w,cur){if(typeof lineUpd==='function')lineUpd(pos);SNAP={pos,bp,h,own,vel:vel||{},tm:tm||0,w:w??(own?1:0),cur:cur??-1};
 {let es='';for(const e of errsFor(cur??-1)){const wp=e[2],c=pos[e[1]],[p1,q1,L]=shorten(wp,c,2.1,2.3),ty=wp[1]-2.9;es+=`<g><circle class="eg" cx="${wp[0]}" cy="${wp[1]}" r="1.85"/><path class="ex2" d="M${wp[0]-.85} ${wp[1]-.85}L${wp[0]+.85} ${wp[1]+.85}M${wp[0]+.85} ${wp[1]-.85}L${wp[0]-.85} ${wp[1]+.85}"/>${L>3?`<line class="el" x1="${p1[0].toFixed(2)}" y1="${p1[1].toFixed(2)}" x2="${q1[0].toFixed(2)}" y2="${q1[1].toFixed(2)}" marker-end="url(#mx)"/>`:''}<text class="et" x="${wp[0]}" y="${ty}"${VERT?` transform="rotate(90 ${wp[0]} ${wp[1]})"`:''}>✕ ${esc(onm(e[1]))}</text></g>`}const eg=$('errs');if(eg._h!==es){eg._h=es;eg.innerHTML=es}}for(const id in pos)els[id].setAttribute('transform',`translate(${pos[id][0].toFixed(2)} ${pos[id][1].toFixed(2)})${VERT?' rotate(90) scale(1.15)':''}`);
 $('bsh').setAttribute('cx',bp[0]);$('bsh').setAttribute('cy',bp[1]+.3);const b=$('ball');b.setAttribute('cx',bp[0]);b.setAttribute('cy',bp[1]-h*.6);b.setAttribute('r',.72+h*.09);
 const sp=$('spot');if(own){sp.style.display='';sp.setAttribute('cx',pos[own][0]);sp.setAttribute('cy',pos[own][1])}else sp.style.display='none';
@@ -758,7 +902,7 @@ function draw3(now){const dt=Math.min(.1,(now-last3)/1000);last3=now;if(!V3||!SN
  ER.forEach((e,n)=>{const hd=ghd[n];if(!hd)return;const s2='✕ '+onm(e[1]),fz=13*DPR;X.font=`700 ${fz}px Inter,system-ui,sans-serif`;const w2=X.measureText(s2).width+14*DPR,hh=fz*1.6,x=hd[0]-w2/2,y=hd[1]-hh-12*DPR;X.fillStyle='rgba(60,10,14,.92)';X.fillRect(x,y,w2,hh);X.fillStyle='#ff6b73';X.textAlign='left';X.textBaseline='middle';X.fillText(s2,x+7*DPR,y+hh/2+.5)});
  if(opts.lab){const st=S.steps[cur],mv=new Set(Object.keys((st&&st.m)||{}).filter(id=>id in P));if(car)mv.add(car);if(sel)mv.add(sel);if(ME)mv.add(ME);mv.forEach(id=>label3(id,heads[id],id!==car))}}
 function loop3(now){draw3(now);requestAnimationFrame(loop3)}requestAnimationFrame(t=>{last3=t;loop3(t)});
-function setView(v){V3=v==='3d';pw.classList.toggle('v3',V3);document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));dirty3=true}
+function setView(v){if(typeof STR!=='undefined'&&STR.length){STR=[];redrawInk()}V3=v==='3d';pw.classList.toggle('v3',V3);document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));dirty3=true}
 function setCamM(c){if(c==='me'&&!ME)c='auto';CAM=c;document.querySelectorAll('#cams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
 function stat(){place(kf[i].pos,kf[i].bp,0,kf[i].own,{},T0[i],kf[i].own?1:0,i-1);arrows(i,false);scrub();trk(kf[i].own,kf[i].bp,false,i>=S.steps.length,i>FB,T0[i])}
 function frame(){const a=kf[j],b=kf[j+1],st=S.steps[j],e=ease(t),pos={};for(const id in a.pos)pos[id]=lerp(a.pos[id],b.pos[id],e);
@@ -771,14 +915,14 @@ function ui(){const n=S.steps.length,cur=j>=0?j:i-1,goal=i>=n&&j<0;
 $('pi').setAttribute('d',play?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');$('play').setAttribute('aria-label',play?'Pause':'Play');$('loop').setAttribute('aria-pressed',loop);
 $('prev').disabled=i===0&&j<0;$('next').disabled=i>=n;
 [...$('steps').children].forEach((li,k)=>li.className=k===cur?'on':(k<cur?'done':''));
-$('badge').textContent=cur<0?'KICK-OFF':goal?(S.def?'BALL WON':'GOAL'):`STEP ${cur+1} / ${n}`;
+$('badge').textContent=cur<0?'KICK-OFF':goal?(S.fin||(S.def?'BALL WON':'GOAL')):`STEP ${cur+1} / ${n}`;
 const ch=cur>=0?ctlHtml(INF[cur]):'';if($('ctl').dataset.h!==ch+plat){$('ctl').dataset.h=ch+plat;$('ctl').innerHTML=ch?'<span class="ph2">ON THE PAD</span>'+ch:''}
 {const mh=opts.err?errsFor(cur).map(e=>`<div class="mis"><b>COMMON MISTAKE · ${esc(onm(e[1])).toUpperCase()}</b>${esc(e[3])}<span>Do this: ${esc(e[4])}</span></div>`).join(''):'';if($('mis').dataset.h!==mh){$('mis').dataset.h=mh;$('mis').innerHTML=mh}}
 {const jb=ME?(cur<0?`<div class="job"><b>YOUR JOB · ${esc(P[ME][0]).toUpperCase()}</b>${esc(inv(S).replace('You: ','In this move you are: '))}. Watch the gold ring.</div>`:`<div class="job"><b>YOUR JOB · ${esc(P[ME][0]).toUpperCase()}</b>${job(cur)}</div>`):'';if($('job').dataset.h!==jb+plat){$('job').dataset.h=jb+plat;$('job').innerHTML=jb}}
 $('pn').innerHTML=cur<0?'0<small>Set-up</small>':`${cur+1}<small>of ${n}</small>`;
 const c=cur<0?S.sum:S.steps[cur].t;if(c!==lastCap){lastCap=c;const e=$('cap');e.textContent=c;e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}
 document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===si));document.querySelectorAll('#grp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G(S)))}
-const meta=s=>{let passes=0,own=s.ball;const ids=new Set([s.ball]);s.steps.forEach(x=>{if(x.b&&typeof x.b.to==='string'){if(own in P&&x.b.to in P)passes++;own=x.b.to;ids.add(own)}});const us=[...ids].filter(i=>i in P).length,time=s.steps.reduce((a,x)=>a+x.d,0);const mv=new Set();s.steps.forEach(x=>{for(const id in x.m||{})if(id in P)mv.add(id)});return{passes,us,time,n:s.steps.length,scorer:P[s.steps.at(-2).b?.to]?.[0],moved:mv.size}};
+const meta=s=>{let passes=0,own=s.ball;const ids=new Set([s.ball]);s.steps.forEach(x=>{if(x.b&&typeof x.b.to==='string'){if(own in P&&x.b.to in P)passes++;own=x.b.to;ids.add(own)}});const us=[...ids].filter(i=>i in P).length,time=s.steps.reduce((a,x)=>a+x.d,0);const mv=new Set();s.steps.forEach(x=>{for(const id in x.m||{})if(id in P)mv.add(id)});return{passes,us,time,n:s.steps.length,scorer:s.steps.at(-1).b?.k==='shot'?P[s.steps.at(-2).b?.to]?.[0]:'—',moved:mv.size}};
 const save=()=>{try{localStorage.setItem('pb-v1',JSON.stringify({s:si,o:opts,v:spd,l:loop,p:plat,c:CAM}))}catch(e){}};
 function setPlat(p){plat=p;document.querySelectorAll('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));fillKeys()}
 function setOpts(){svg.classList.toggle('nolab',!opts.lab);svg.classList.toggle('noopt',!opts.opt);svg.classList.toggle('nohold',!opts.hold);svg.classList.toggle('nozone',!opts.zone);svg.classList.toggle('noerr',!opts.err);document.querySelectorAll('.tg button').forEach(b=>b.setAttribute('aria-pressed',!!opts[b.dataset.t]))}
@@ -792,7 +936,7 @@ $('steps').innerHTML=S.steps.map((s,n)=>{const f=INF[n];return`<li tabindex="0">
 {const EE=ERR[S.id]||[],mk=$('mk');mk.style.display=EE.length?'':'none';mk.innerHTML=EE.length?`<div class="ph">COMMON MISTAKES · ${EE.length}</div><div class="mkl">${EE.map(e=>`<div class="mi" role="button" tabindex="0" data-s="${e[0]}"><i>STEP ${e[0]+1}</i><b>${esc(onm(e[1]))}</b>${esc(e[3])}<span>Do this: ${esc(e[4])}</span></div>`).join('')}</div><p class="fine">Tap one to pause on it. The red ✕ is where the player goes wrong, the arrow shows where he should be.</p>`:'';mk.querySelectorAll('.mi').forEach(li=>{li.onclick=()=>{if(!opts.err){opts.err=true;setOpts();save()}jump(+li.dataset.s+1);pw.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}}})}
 $('scrub').innerHTML=S.steps.map(s=>`<div style="flex:${s.d}"><span></span></div>`).join('');
 [...$('scrub').children].forEach((d,n)=>d.onclick=()=>{jump(n);play=true;wait=0;ui()});
-dirty3=true;stat();ui();save();if(location.hash.slice(1)!==S.id)history.replaceState(null,'','#'+S.id)}
+dirty3=true;if(typeof STR!=='undefined'){STR=[];cs=null;redrawInk();$('tReset').hidden=!(MOVE&&EDIT[S.id]&&Object.keys(EDIT[S.id]).length)}stat();ui();save();if(location.hash.slice(1)!==S.id)history.replaceState(null,'','#'+S.id)}
 function finish(){i=j+1;j=-1;wait=.8;stat();if(i>=S.steps.length){if(loop)wait=1.8;else play=false}ui()}
 function tick(now){const dt=Math.min(.05,(now-last)/1000)*spd;last=now;
 if(play){if(j<0){if(i>=S.steps.length){if(!loop){play=false;ui()}else if((wait-=dt)<=0){i=0;stat();wait=.6;ui()}}else if((wait-=dt)<=0){j=i;t=RM?1:0;arrows(j,true);ui()}}else{t+=dt/S.steps[j].d;if(t>=1)finish();else frame()}}
@@ -808,10 +952,10 @@ document.querySelectorAll('#lu tr').forEach(r=>{r.onclick=()=>{card(r.dataset.id
 $('ckeys').innerHTML=[['call','Call for the pass'],['callt','Ask for a through ball'],['through','Through ball'],['lthrough','Lofted through ball'],['cross','Cross or lob pass'],['shot','Shoot, header at goal'],['sprint','Sprint'],['jockey','Jockey'],['tackle','Standing tackle'],['rush','Keeper rush out']].map(([k,l])=>`<dt>${l}</dt><dd>${kb(k)}</dd>`).join('');
 $('menu').onclick=()=>{const o=document.querySelector('.top').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#plat button').forEach(b=>b.onclick=()=>{setPlat(b.dataset.p);save();ui()});
-$('toks').addEventListener('click',e=>{const g=e.target.closest('.tok');if(g)card(g.dataset.id===sel?null:g.dataset.id)});
+$('toks').addEventListener('click',e=>{if(MOVE)return;const g=e.target.closest('.tok');if(g)card(g.dataset.id===sel?null:g.dataset.id)});
 const nA=SC.filter(s=>G(s)==='att').length,nD=SC.filter(s=>G(s)==='def').length,nS=SC.filter(s=>G(s)==='set').length;$('nsc').textContent=`${nA} attacking · ${nD} defending · ${nS} set pieces`;
 $('grp').innerHTML=`<button data-g="att">Attacking<small> (${nA})</small></button><button data-g="def">Defending<small> (${nD})</small></button><button data-g="set">Set pieces<small> (${nS})</small></button>`;
-let shown=null;function tabs(g){if(shown===g)return;shown=g;$('tabs').innerHTML=SC.map((s,k)=>[s,k]).filter(([s])=>G(s)===g).map(([s,k])=>{const m=meta(s),z=Z[s.z];return`<button data-k="${k}"><em>${z[0]}</em><b>${esc(s.name)}</b><small><span>${m.n} steps</span>${s.def?`<span>won by ${esc(P[s.win][0])}</span>`:`<span>${m.passes} passes</span>`}<span>${m.time.toFixed(1)}s</span>${ME?`<span class="yt">${inv(s)}</span>`:''}</small></button>`}).join('');
+let shown=null;function tabs(g){if(shown===g)return;shown=g;$('tabs').innerHTML=SC.map((s,k)=>[s,k]).filter(([s])=>G(s)===g).map(([s,k])=>{const m=meta(s),z=Z[s.z];return`<button data-k="${k}"><em>${z[0]}${s.f?' · '+P[s.f][0]+' FOCUS':''}</em><b>${esc(s.name)}</b><small><span>${m.n} steps</span>${s.def?`<span>won by ${esc(P[s.win][0])}</span>`:`<span>${m.passes} passes</span>`}<span>${m.time.toFixed(1)}s</span>${ME?`<span class="yt">${inv(s)}</span>`:''}</small></button>`}).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{load(+b.dataset.k);b.scrollIntoView({block:'nearest',inline:'nearest',behavior:RM?'auto':'smooth'})})}
 document.querySelectorAll('#grp button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(G(S)!==g)load(SC.findIndex(s=>G(s)===g))});
 document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{const k=b.dataset.t;opts[k]=!opts[k];setOpts();save();if(k==='all'){const ii=i,pl=play;load(si,ii,pl)}else ui()});
@@ -822,13 +966,50 @@ $('next').onclick=()=>{play=false;if(j>=0)finish();else if(i<S.steps.length){i++
 $('prev').onclick=()=>{play=false;if(j>=0)j=-1;else if(i>0)i--;stat();ui()};
 $('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop);if(loop&&!play&&i>=S.steps.length&&j<0){play=true;wait=.4}save();ui()};
 $('restart').onclick=()=>{jump(0);play=true;wait=.3;ui()};
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key===' '&&!e.target.closest('button,li')){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='Escape')card(null)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key===' '&&!e.target.closest('button,li')){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='Escape'){if(panelEl.classList.contains('fsm'))setFs(false);else card(null)}});
+
+/* ===== teaching tools: draw, move, full screen ===== */
+const ink=$('ink'),IX=ink.getContext('2d');let STR=[],cs=null,TOOL='pen',COLR='#ffd400',DRAW=false,MOVE=false,drag=null;
+function inkSize(){const r=pw.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(ink.width!==w||ink.height!==h){ink.width=w;ink.height=h}redrawInk()}
+function strokeDraw(st){const w=ink.width,h=ink.height,k=w/1000;IX.save();IX.lineCap='round';IX.lineJoin='round';IX.strokeStyle=st.c;IX.fillStyle=st.c;IX.globalAlpha=st.t==='hl'?.35:1;IX.lineWidth=(st.t==='hl'?24:st.t==='arrow'?5.5:4.5)*k;
+ if(st.t==='arrow'){if(st.p.length<2){IX.restore();return}const a=st.p[0],b=st.p[1],ax=a[0]*w,ay=a[1]*h,bx=b[0]*w,by=b[1]*h,an=Math.atan2(by-ay,bx-ax),L=24*k;IX.beginPath();IX.moveTo(ax,ay);IX.lineTo(bx-Math.cos(an)*L*.6,by-Math.sin(an)*L*.6);IX.stroke();IX.beginPath();IX.moveTo(bx,by);IX.lineTo(bx-L*Math.cos(an-.42),by-L*Math.sin(an-.42));IX.lineTo(bx-L*Math.cos(an+.42),by-L*Math.sin(an+.42));IX.closePath();IX.fill()}
+ else{IX.beginPath();st.p.forEach((q,n)=>n?IX.lineTo(q[0]*w,q[1]*h):IX.moveTo(q[0]*w,q[1]*h));if(st.p.length===1)IX.lineTo(st.p[0][0]*w+.5,st.p[0][1]*h);IX.stroke()}IX.restore()}
+function redrawInk(){IX.clearRect(0,0,ink.width,ink.height);STR.forEach(strokeDraw);if(cs)strokeDraw(cs)}
+const np=e=>{const r=ink.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ink.addEventListener('pointerdown',e=>{if(!DRAW)return;e.preventDefault();ink.setPointerCapture(e.pointerId);if(play){play=false;ui()}cs={t:TOOL,c:COLR,p:[np(e)]};redrawInk()});
+ink.addEventListener('pointermove',e=>{if(!cs)return;const q=np(e);if(cs.t==='arrow')cs.p[1]=q;else cs.p.push(q);redrawInk()});
+const endS=()=>{if(cs){STR.push(cs);cs=null;redrawInk()}};ink.addEventListener('pointerup',endS);ink.addEventListener('pointercancel',endS);
+new ResizeObserver(inkSize).observe(pw);
+function setDraw(on){DRAW=on;if(on&&MOVE)setMove(false);pw.classList.toggle('drawing',on);$('tDraw').setAttribute('aria-pressed',on);$('dtools').hidden=!on}
+document.querySelectorAll('#dtools [data-tool]').forEach(b=>b.onclick=()=>{TOOL=b.dataset.tool;document.querySelectorAll('#dtools [data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('#dtools [data-c]').forEach(b=>b.onclick=()=>{COLR=b.dataset.c;document.querySelectorAll('#dtools [data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('tUndo').onclick=()=>{STR.pop();redrawInk()};$('tClear').onclick=()=>{STR=[];redrawInk()};$('tDraw').onclick=()=>setDraw(!DRAW);
+/* move players and the back line */
+const toP=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('rot').getScreenCTM().inverse());return[Math.max(.5,Math.min(104.5,+q.x.toFixed(2))),Math.max(.5,Math.min(67.5,+q.y.toFixed(2)))]};
+const BACK=['khay','woman','zaam'];
+function lineUpd(pos){const g=$('hline');if(!MOVE){g.style.display='none';return}g.style.display='';const x=BACK.reduce((a,id)=>a+pos[id][0],0)/3;$('hll').setAttribute('x1',x);$('hll').setAttribute('x2',x);$('hlh').setAttribute('x',x-6);const t=$('hlt');t.setAttribute('x',x);t.textContent=`LINE ${Math.round(x)} M`}
+function setMove(on){MOVE=on;if(on){if(DRAW)setDraw(false);if(V3)setView('2d');play=false;if(j>=0){j=-1;stat()}ui()}svg.classList.toggle('moving',on);$('tMove').setAttribute('aria-pressed',on);$('mtools').hidden=!on;$('tReset').hidden=!(on&&EDIT[S.id]&&Object.keys(EDIT[S.id]).length);stat()}
+$('tMove').onclick=()=>setMove(!MOVE);
+$('tReset').onclick=()=>{delete EDIT[S.id];build();INF=S.steps.map((x,n)=>info(n));stat();$('tReset').hidden=true};
+svg.addEventListener('pointerdown',e=>{if(!MOVE)return;const g=e.target.closest('.tok,#hlh');if(!g)return;e.preventDefault();e.stopPropagation();svg.setPointerCapture(e.pointerId);
+ if(play||j>=0){play=false;j=-1;stat();ui()}const q=toP(e);drag=g.id==='hlh'?{line:true,x0:q[0],base:Object.fromEntries(BACK.map(id=>[id,kf[i].pos[id].slice()]))}:{id:g.dataset.id,dx:kf[i].pos[g.dataset.id][0]-q[0],dy:kf[i].pos[g.dataset.id][1]-q[1]}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const q=toP(e),E=(EDIT[S.id]??={}),Ei=(E[i]??={});
+ if(drag.line){const dx=q[0]-drag.x0;BACK.forEach(id=>Ei[id]=[Math.max(1,Math.min(104,drag.base[id][0]+dx)),drag.base[id][1]])}else Ei[drag.id]=[Math.max(.5,Math.min(104.5,q[0]+drag.dx)),Math.max(.5,Math.min(67.5,q[1]+drag.dy))];
+ build();stat()});
+const endD=()=>{if(!drag)return;drag=null;INF=S.steps.map((x,n)=>info(n));$('tReset').hidden=false;ui()};svg.addEventListener('pointerup',endD);svg.addEventListener('pointercancel',endD);
+/* full screen */
+const panelEl=pw.closest('.panel');
+function setFs(on){panelEl.classList.toggle('fsm',on);document.body.classList.toggle('fsb',on);$('tFs').setAttribute('aria-pressed',on);$('tFs').querySelector('span').textContent=on?'Exit full screen':'Full screen';
+ if(on){const r=panelEl.requestFullscreen||panelEl.webkitRequestFullscreen;if(r)try{const pr=r.call(panelEl);pr&&pr.catch&&pr.catch(()=>{})}catch(e){}}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ setTimeout(()=>{dirty3=true;inkSize()},80)}
+$('tFs').onclick=()=>setFs(!panelEl.classList.contains('fsm'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&panelEl.classList.contains('fsm'))setFs(false)});
 const byHash=()=>SC.findIndex(s=>s.id===location.hash.slice(1));
 addEventListener('hashchange',()=>{const k=byHash();if(k>=0&&k!==si)load(k)});
 window.claude?.hot?.snapshot?.(()=>({s:si,i}));
 const start=d=>{let st={};try{st=JSON.parse(localStorage.getItem('pb-v1')||'{}')}catch(e){}
 if(st.o)opts={...opts,...st.o};if(st.c)setCamM(st.c);if(ME){svg.classList.add('focus');document.querySelector('#cams [data-c=me]').hidden=false;setCamM('me');document.querySelector('h1').textContent=P[ME][2];document.querySelector('.eyebrow').textContent='EA FC · Pro Clubs · Your playbook';document.title=P[ME][2]+' · Pro Clubs playbook';profile()}if(st.p==='xb')setPlat('xb');if(st.l===false)loop=false;$('loop').setAttribute('aria-pressed',loop);setOpts();setSpd(st.v||1);
-let k=byHash();if(k<0&&d&&d.s!=null)k=d.s;if(k<0&&ME)k=SC.findIndex(x=>inv(x)==='You: on the ball');if(k<0)k=st.s??0;
+let k=byHash();if(k<0&&d&&d.s!=null)k=d.s;if(k<0&&ME)k=SC.findIndex(x=>x.f===ME);if(k<0&&ME)k=SC.findIndex(x=>inv(x)==='You: on the ball');if(k<0)k=st.s??0;
 load(Math.max(0,Math.min(SC.length-1,k|0)),d&&d.i||0,!RM&&!(d&&d.i));requestAnimationFrame(tick)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
