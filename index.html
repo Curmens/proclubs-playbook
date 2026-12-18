@@ -214,7 +214,7 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 <div class="hr"><div class="seg" id="plat" role="group" aria-label="Controller"><button data-p="ps" aria-pressed="true">PlayStation</button><button data-p="xb">Xbox</button></div>
 <div class="tg" role="group" aria-label="Show on pitch">
 <button data-t="lab" aria-pressed="true" style="--c:#fff">Name plates</button>
-<button data-t="opt" aria-pressed="true" style="--c:var(--opt)">Escanor option</button>
+<button data-t="opt" aria-pressed="true" style="--c:var(--opt)">CAM option</button>
 <button data-t="hold" aria-pressed="true" style="--c:var(--rest)">Rest defence</button>
 <button data-t="zone" aria-pressed="true" style="--c:var(--shot)">Tap-in zones</button>
 <button data-t="err" aria-pressed="true" style="--c:#ff4d57">Mistakes</button>
@@ -260,81 +260,82 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 </div>
 <div class="phase"><div class="n" id="pn"></div><div id="cap" aria-live="polite"></div><div id="ctl"></div><div id="mis"></div><div id="job"></div></div>
 <div class="stats" id="stats"></div>
-<div class="key"><span>Pass</span><span class="k2">Run or dribble</span><span class="k3">Escanor option</span><span class="k4">Finish</span></div>
+<div class="key"><span>Pass</span><span class="k2">Run or dribble</span><span class="k3">CAM option</span><span class="k4">Finish</span></div>
 </section>
 <aside>
 <div class="panel" id="pc"></div>
 <div class="panel"><div class="ph">SITUATION</div><h2 id="sn"></h2><p class="sum" id="ss"></p><ol id="steps"></ol></div>
 <div class="panel" id="mk"></div>
 <div class="panel rules"><div class="ph">TEAM RULES</div>
-<div class="rule" style="--c:var(--opt)"><i></i><div><b>Escanor is always on</b>Whoever has the ball can always see Escanor, so defenders never know if it goes to him or the strikers.</div></div>
+<div class="rule" style="--c:var(--opt)"><i></i><div><b>CAM is always on</b>Whoever has the ball can always see CAM, so defenders never know if it goes to him or the strikers.</div></div>
 <div class="rule" style="--c:var(--shot)"><i></i><div><b>Finish with tap-ins</b>No long shots. The first player in the box draws the keeper and squares it across the six-yard box.</div></div>
-<div class="rule" style="--c:#fff"><i></i><div><b>Fill the box</b>On every cross or square pass: near post, far post, middle of the six-yard box, and Escanor on the edge for rebounds.</div></div>
-<div class="rule" style="--c:var(--rest)"><i></i><div><b>Rest defence</b>Ball on one wing: the far wing-back stays near halfway and Baron screens. Ball central: both wing-backs stay level with Escanor.</div></div>
+<div class="rule" style="--c:#fff"><i></i><div><b>Fill the box</b>On every cross or square pass: near post, far post, middle of the six-yard box, and CAM on the edge for rebounds.</div></div>
+<div class="rule" style="--c:var(--rest)"><i></i><div><b>Rest defence</b>Ball on one wing: the far wing-back stays near halfway and RDM screens. Ball central: both wing-backs stay level with CAM.</div></div>
 <div class="rule" style="--c:var(--op)"><i></i><div><b>Lose it, win it back</b>Lose the ball in their half and the nearest three press for five seconds. Everyone else gets back into shape.</div></div>
 <div class="rule" style="--c:#9199a3"><i></i><div><b>Press beaten? Delay</b>Don’t dive in. Show them down the line, get numbers back, and only tackle when someone is covering you.</div></div>
-<div class="rule" style="--c:#9199a3"><i></i><div><b>Ball over the top</b>The back 3 drop together and stay level. mint comes off his line early to sweep up.</div></div>
+<div class="rule" style="--c:#9199a3"><i></i><div><b>Ball over the top</b>The back 3 drop together and stay level. GK comes off his line early to sweep up.</div></div>
 </div>
 </aside>
 </main>
 <section class="sheet">
-<div class="panel"><div class="ph">SQUAD · IN-GAME ROLES AND PLAYSTYLES</div><div class="tw"><table class="lu"><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>Role</th><th>Key PlayStyles</th><th>Their page</th></tr></thead><tbody id="lu"></tbody></table></div><p class="fine">Click a player to see their job in this system. <b>Copy link</b> gives you that player’s own page to send them: it opens the playbook focused on their position.</p></div>
+<div class="panel"><div class="ph">SQUAD · IN-GAME ROLES AND PLAYSTYLES</div><div class="tw"><table class="lu"><thead><tr><th>#</th><th>Pos</th><th>Role</th><th>Key PlayStyles</th><th>Their page</th></tr></thead><tbody id="lu"></tbody></table></div><p class="fine">Click a player to see their job in this system. <b>Copy link</b> gives you that player’s own page to send them: it opens the playbook focused on their position.</p></div>
 <div class="panel"><div class="ph">CUSTOM TACTICS</div>
-<dl class="kv"><dt>Formation</dt><dd>3-4-1-2</dd><dt>Build-up style</dt><dd>Balanced</dd><dt>Defensive approach</dt><dd>High</dd><dt>Line height</dt><dd>High, about 75</dd><dt>Corners and wide free kicks</dt><dd>Curt</dd><dt>Central free kicks</dt><dd>Curt, Escanor dummies</dd></dl>
+<dl class="kv"><dt>Formation</dt><dd>3-4-1-2</dd><dt>Build-up style</dt><dd>Balanced</dd><dt>Defensive approach</dt><dd>High</dd><dt>Line height</dt><dd>High, about 75</dd><dt>Corners and wide free kicks</dt><dd>RM</dd><dt>Central free kicks</dt><dd>RM, CAM dummies</dd></dl>
 <div class="ph" style="margin-top:16px">ON THE PAD</div><dl class="kv" id="ckeys"></dl>
 <p class="fine">Default controller layout. Menu and PlayStyle names can differ slightly between FC versions.</p></div>
 </section>
 </div>
 <script>
 {
-const P={mint:['mint',1,'GK','Sweeper keeper. Starts attacks quickly: short to Woman_thieff, or long to Kby when they press.'],zaam:['Zaamani',2,'RCB','Covers the space behind Curt when he goes forward.'],malik:['Malik',3,'LM · LWB','Inside forward in attack. Dribbles between defenders and arrives at the far post. Holds near halfway when the ball is on the right.'],khay:['Khay',4,'LCB','Long diagonal balls to Curt. Steps into midfield when there is space.'],woman:['Woman_thieff',5,'CB','Organiser. Holds the high line, last man.'],eric:['erickuz9946',6,'LDM','Box-to-box. Pinged low passes into Escanor. The late third-man run into the box.'],curt:['Curt',7,'RM · RWB','Wide playmaker. One-touch passing and early crosses. Holds near halfway when the ball is on the left.'],esc:['Escanor',8,'CAM','Playmaker. Always shows for the ball. Lofted passes in behind for Kata. Edge of the box for rebounds.'],kby:['Kby',9,'LS','Target forward. Wins long balls and crosses, flicks on, knocks down, taps in.'],baron:['Baron',10,'RDM','Holding. Stays back and screens the back 3.'],kata:['Kata',11,'RS','Advanced forward. Runs in behind, draws the keeper and squares it, or taps in.']};
-const ME=(()=>{const q=new URLSearchParams(location.search).get('me');return q&&q in P?q:null})();
+const P={mint:['GK',1,'GK','Sweeper keeper. Starts attacks quickly: short to CB, or long to LS when they press.'],zaam:['RCB',2,'RCB','Covers the space behind RM when he goes forward.'],malik:['LM',3,'LM · LWB','Inside forward in attack. Dribbles between defenders and arrives at the far post. Holds near halfway when the ball is on the right.'],khay:['LCB',4,'LCB','Long diagonal balls to RM. Steps into midfield when there is space.'],woman:['CB',5,'CB','Organiser. Holds the high line, last man.'],eric:['LDM',6,'LDM','Box-to-box. Pinged low passes into CAM. The late third-man run into the box.'],curt:['RM',7,'RM · RWB','Wide playmaker. One-touch passing and early crosses. Holds near halfway when the ball is on the left.'],esc:['CAM',8,'CAM','Playmaker. Always shows for the ball. Lofted passes in behind for RS. Edge of the box for rebounds.'],kby:['LS',9,'LS','Target forward. Wins long balls and crosses, flicks on, knocks down, taps in.'],baron:['RDM',10,'RDM','Holding. Stays back and screens the back 3.'],kata:['RS',11,'RS','Advanced forward. Runs in behind, draws the keeper and squares it, or taps in.']};
+const PC={gk:'mint',rcb:'zaam',cb:'woman',lcb:'khay',ldm:'eric',rdm:'baron',lm:'malik',rm:'curt',cam:'esc',ls:'kby',rs:'kata'},CODE=Object.fromEntries(Object.entries(PC).map(([c,id])=>[id,c]));
+const ME=(()=>{const q=(new URLSearchParams(location.search).get('me')||'').toLowerCase();return PC[q]||(q in P?q:null)})();
 const SHARE=location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://curmens.github.io/proclubs-playbook/';
 const PROF={
-mint:{ip:['They sit off: short to Woman_thieff and build.','They press high: go long to Kby, Escanor gets close for the knock-down.','Catch it, then a quick throw to a wing-back before they reset.'],
- op:['We attack high, so you stand near the edge of your box.','Ball over the top: come off your line early and sweep it up.','You see everything. Call the line for Woman_thieff.'],
+mint:{ip:['They sit off: short to CB and build.','They press high: go long to LS, CAM gets close for the knock-down.','Catch it, then a quick throw to a wing-back before they reset.'],
+ op:['We attack high, so you stand near the edge of your box.','Ball over the top: come off your line early and sweep it up.','You see everything. Call the line for CB.'],
  sp:['Their corners: own the six-yard box, punch it if it is crowded.','Our corners: stay near the edge of your box.'],
  dont:['Never pass across your own box.','Never wait on your line for a ball in behind.']},
-zaam:{ip:['mint has it: split wide to the right of the box.','Simple passes into Baron or Curt.','Only step into midfield when Curt is back.'],
- op:['Curt goes forward, you cover the space behind him.','Their winger runs at you: jockey and show him down the line.','Only tackle when Baron or Woman_thieff is covering you.'],
+zaam:{ip:['mint has it: split wide to the right of the box.','Simple passes into RDM or RM.','Only step into midfield when RM is back.'],
+ op:['RM goes forward, you cover the space behind him.','Their winger runs at you: jockey and show him down the line.','Only tackle when RDM or CB is covering you.'],
  sp:['Short corner: hold the penalty spot and hit the knock-down first time.','Their corners: zone in the six-yard box.'],
  dont:['Never dive in.','Never step up on your own.']},
-khay:{ip:['Your weapon: the long diagonal to Curt.','Space in front of you? Step into midfield with it.','Malik is high? You stay home.'],
- op:['Malik attacks, you cover behind him.','Two against one on your side: delay and wait for erickuz9946.','Drop with the line, never alone.'],
- sp:['Our corners and free kicks: you and Baron stay back.','Their corners: follow your runner, stay goal-side.'],
+khay:{ip:['Your weapon: the long diagonal to RM.','Space in front of you? Step into midfield with it.','LM is high? You stay home.'],
+ op:['LM attacks, you cover behind him.','Two against one on your side: delay and wait for LDM.','Drop with the line, never alone.'],
+ sp:['Our corners and free kicks: you and RDM stay back.','Their corners: follow your runner, stay goal-side.'],
  dont:['Never go up for our corners.','Never dive in when you are outnumbered.']},
-woman:{ip:['Show for mint’s short pass.','Keep it simple: into Baron or erickuz9946.'],
- op:['You run the high line. Call it out loud: up, hold, drop.','Ball over the top: drop together with Khay and Zaamani.','You are the last man: never get turned.'],
+woman:{ip:['Show for GK’s short pass.','Keep it simple: into RDM or LDM.'],
+ op:['You run the high line. Call it out loud: up, hold, drop.','Ball over the top: drop together with LCB and RCB.','You are the last man: never get turned.'],
  sp:['Short corner: far post, head it back across to the penalty spot.','Wide free kick: back post for the knock-down.','Their corners: six-yard box.'],
  dont:['Never step up alone to play offside.']},
-eric:{ip:['Pinged low passes into Escanor’s feet.','The late third-man run into the box: go before Escanor receives.','Baron stays, so you can go.'],
- op:['Counter-press: jump their CM the moment the press starts.','Our left is overloaded: sprint back and double up with Khay.'],
+eric:{ip:['Pinged low passes into CAM’s feet.','The late third-man run into the box: go before CAM receives.','RDM stays, so you can go.'],
+ op:['Counter-press: jump their CM the moment the press starts.','Our left is overloaded: sprint back and double up with LCB.'],
  sp:['Our corners: near post. Free kicks: hold the edge of the box.','Their corners: follow your runner.'],
- dont:['Never run late on the third-man run.','Never leave Khay one against two.']},
+ dont:['Never run late on the third-man run.','Never leave LCB one against two.']},
 baron:{ip:['Simple passes. Crowded? Switch it to the other side.','Always stay behind the ball.'],
  op:['You are the screen in front of the back 3.','Never join the press. Drop in front of the defence instead.','Press beaten: get between the ball and our goal.'],
- sp:['Our corners and free kicks: stay back with Khay.','Their corners: mark your runner, don’t watch the ball.'],
+ sp:['Our corners and free kicks: stay back with LCB.','Their corners: mark your runner, don’t watch the ball.'],
  dont:['Never go forward. You are our rest defence.']},
 malik:{ip:['Ball on the left: attack. Drive inside between their full-back and centre-back.','Ball on the right: drop to halfway. You are the far wing-back.','Cross from the right: arrive at the far post.'],
- op:['Lose it near you in their half: press for five seconds.','Otherwise sprint back and tuck in to make a back four.','Trap their full-back on the touchline with erickuz9946.'],
+ op:['Lose it near you in their half: press for five seconds.','Otherwise sprint back and tuck in to make a back four.','Trap their full-back on the touchline with LDM.'],
  sp:['Short corner: the pass on the edge of the box. Free kicks: hold near halfway.'],
  dont:['Never go forward when the ball is on the right.','Never stop out wide when the cross comes in.']},
-curt:{ip:['Wide playmaker: early crosses to the back post.','One-twos with Escanor to get past their full-back.','Ball on the left: drop to halfway. You are the far wing-back.'],
+curt:{ip:['Wide playmaker: early crosses to the back post.','One-twos with CAM to get past their full-back.','Ball on the left: drop to halfway. You are the far wing-back.'],
  op:['Lose it: chase, then jockey. Don’t dive in.','They attack our left: tuck in and make a back four.'],
  sp:['You take corners and free kicks: short routine, back-post cross, near-post inswinger, edge-of-box roll.'],
  dont:['Never stay high when the ball is on the left.']},
-esc:{ip:['Always be a passing option for whoever has the ball.','Lofted ball in behind for Kata.','Hold the edge of the box for rebounds and cut-backs.'],
+esc:{ip:['Always be a passing option for whoever has the ball.','Lofted ball in behind for RS.','Hold the edge of the box for rebounds and cut-backs.'],
  op:['Counter-press: block the pass into their DM.','Don’t chase the ball with everyone else.'],
  sp:['Short corner: the option at the flag. Edge-of-box free kick: run over the ball.','Their corners: edge of the box to start the counter.'],
  dont:['Never hide behind their midfielder.','Never run into the crowd in the box.']},
-kby:{ip:['Win long balls and crosses: flick on or knock down.','Square ball coming: sprint into the six-yard box.','Pin a centre-back so Escanor has space.'],
+kby:{ip:['Win long balls and crosses: flick on or knock down.','Square ball coming: sprint into the six-yard box.','Pin a centre-back so CAM has space.'],
  op:['Press the centre-back with a curved run that blocks the pass across.','Lead the five-second counter-press.'],
  sp:['Our corners: near-post flick or six-yard box. Their corners: guard the near post.'],
  dont:['Never head at goal when a teammate is free for the knock-down.','Never jog into the box.']},
 kata:{ip:['Run in behind off the centre-back’s shoulder.','Through on goal: drive at the near post, draw the keeper, square it.','Tap-ins first. No long shots.'],
  op:['Counter-press: cut off the pass to the other centre-back.','Their corners: stay up on halfway for the counter.'],
  sp:['Our corners: front of the box. Edge-of-box free kick: spin out of the wall.'],
- dont:['Never go before Escanor’s touch (offside).','Never shoot when the keeper has committed.']}
+ dont:['Never go before CAM’s touch (offside).','Never shoot when the keeper has committed.']}
 };
 const BASE={mint:[8,34],khay:[38,20],woman:[34,34],zaam:[38,48],eric:[50,28],baron:[47,40],malik:[64,9],curt:[64,59],esc:[66,34],kby:[80,30],kata:[80,39]};
 const Z={R:['RIGHT WING'],L:['LEFT WING'],C:['CENTRAL'],T:['TRANSITION'],B:['BUILD-UP'],P:['COUNTER-PRESS'],Q:['RECOVERY'],H:['HIGH LINE'],L2:['LEFT SIDE'],K:['CORNER'],F:['FREE KICK'],DK:['DEFENDING CORNER']};
@@ -372,158 +373,158 @@ const Zr={us:{'DANGEROUS ATTACK':[80,25],'ATTACK':[52.5,27.5],'BALL SAFE':[0,52.
 const z=$('zst');if(Zr){z.setAttribute('x',Zr[0]);z.setAttribute('width',Zr[1]);z.setAttribute('fill',team==='us'?'#2563eb':'#d9363e');z.style.display=''}else z.style.display='none'}
 
 const SC=[
-{id:'switch',name:'Switch and cross',z:'R',sum:'Khay switches it to Curt. Curt crosses early for Kby, who heads it down for Kata to tap in.',
+{id:'switch',name:'Switch and cross',z:'R',sum:'LCB switches it to RM. RM crosses early for LS, who heads it down for RS to tap in.',
 hold:['malik','baron'],ball:'khay',start:{curt:[60,60],malik:[66,9]},
 opp:{gk:['GK',[103,34]],rb:['RB',[80,14]],rcb:['CB',[86,29]],lcb:['CB',[86,40]],lb:['LB',[80,54]],cm:['CM',[70,24]],dm:['DM',[72,42]],lw:['LW',[62,52]]},
 steps:[
-{d:1.2,t:'Khay on the ball. Kby and Kata pin their centre-backs. Escanor shows between the lines, so their midfield has to watch him.',m:{kby:[82,31],kata:[82,39],esc:[66,31]}},
-{d:1.8,t:'Long diagonal to Curt. Escanor shifts to the right half-space to stay available. Malik drops toward halfway: he is now the far wing-back.',b:{to:'curt',k:'loft'},m:{curt:[74,61],malik:[57,12],lw:[66,56],lb:[78,57],rb:[78,16],eric:[54,30],esc:[74,46],dm:[76,40]}},
-{d:1.6,t:'Curt carries it forward with Escanor right beside him for a pass inside. Kby drifts to the back post, Kata attacks the near post.',m:{curt:[83,62],kby:[91,24],kata:[94,37],esc:[84,45],eric:[72,32],baron:[50,38],lb:[84,58],rcb:[93,30],lcb:[92,41],rb:[90,20],dm:[82,40],cm:[80,30]}},
-{d:1.4,t:'Early cross to the back post. Kby wins it in the air over their full-back.',b:{to:'kby',k:'cross'},m:{kby:[95,23],rb:[93,20]}},
-{d:1,t:'No header at goal. Kby nods it down across the six-yard box, away from the keeper.',b:{to:'kata',k:'pass'},m:{kata:[100,35],lcb:[97,40],gk:[102,29]}},
-{d:.6,t:'Kata taps it in.',b:{to:[105,35.5],k:'shot'}}]},
-{id:'through',name:'Ball in behind',z:'C',sum:'erickuz9946 plays a low pass into Escanor. Escanor lofts it in behind for Kata, who squares it for Kby to tap in.',
+{d:1.2,t:'LCB on the ball. LS and RS pin their centre-backs. CAM shows between the lines, so their midfield has to watch him.',m:{kby:[82,31],kata:[82,39],esc:[66,31]}},
+{d:1.8,t:'Long diagonal to RM. CAM shifts to the right half-space to stay available. LM drops toward halfway: he is now the far wing-back.',b:{to:'curt',k:'loft'},m:{curt:[74,61],malik:[57,12],lw:[66,56],lb:[78,57],rb:[78,16],eric:[54,30],esc:[74,46],dm:[76,40]}},
+{d:1.6,t:'RM carries it forward with CAM right beside him for a pass inside. LS drifts to the back post, RS attacks the near post.',m:{curt:[83,62],kby:[91,24],kata:[94,37],esc:[84,45],eric:[72,32],baron:[50,38],lb:[84,58],rcb:[93,30],lcb:[92,41],rb:[90,20],dm:[82,40],cm:[80,30]}},
+{d:1.4,t:'Early cross to the back post. LS wins it in the air over their full-back.',b:{to:'kby',k:'cross'},m:{kby:[95,23],rb:[93,20]}},
+{d:1,t:'No header at goal. LS nods it down across the six-yard box, away from the keeper.',b:{to:'kata',k:'pass'},m:{kata:[100,35],lcb:[97,40],gk:[102,29]}},
+{d:.6,t:'RS taps it in.',b:{to:[105,35.5],k:'shot'}}]},
+{id:'through',name:'Ball in behind',z:'C',sum:'LDM plays a low pass into CAM. CAM lofts it in behind for RS, who squares it for LS to tap in.',
 hold:['baron'],ball:'eric',start:{eric:[52,28],esc:[72,34]},
 opp:{gk:['GK',[102,34]],rb:['RB',[82,14]],rcb:['CB',[84,29]],lcb:['CB',[84,40]],lb:['LB',[82,54]],cm:['CM',[70,28]],dm:['DM',[72,40]]},
 steps:[
-{d:1.2,t:'erickuz9946 has it. Escanor drifts into the pocket between their midfield and defence. Both wing-backs stay level with him.',m:{esc:[77,35],dm:[74,38],malik:[68,10],curt:[68,58]}},
-{d:1.1,t:'Pinged low pass into Escanor’s feet, through the gap between their midfielders.',b:{to:'esc',k:'pass'},m:{eric:[58,30],cm:[73,30],dm:[76,39]}},
-{d:1,t:'Their centre-back steps out to press Escanor. Kata runs off his shoulder. Kby pulls the other centre-back away.',m:{lcb:[81,38],kata:[86,42],kby:[88,26],rcb:[89.5,29],esc:[78,35]}},
-{d:1.5,t:'Escanor lofts it in behind. Kata’s pace takes him clear.',b:{to:'kata',k:'loft'},m:{kata:[95,40],lcb:[88,40],lb:[88,50]}},
-{d:1.2,t:'Kata does not shoot. He drives at the near post and drags the keeper across. Kby attacks the six-yard box and Escanor arrives on the edge.',m:{kata:[98,44],gk:[103.5,40],kby:[100.5,33],rcb:[98,29.5],lcb:[93,42],esc:[90,36]}},
+{d:1.2,t:'LDM has it. CAM drifts into the pocket between their midfield and defence. Both wing-backs stay level with him.',m:{esc:[77,35],dm:[74,38],malik:[68,10],curt:[68,58]}},
+{d:1.1,t:'Pinged low pass into CAM’s feet, through the gap between their midfielders.',b:{to:'esc',k:'pass'},m:{eric:[58,30],cm:[73,30],dm:[76,39]}},
+{d:1,t:'Their centre-back steps out to press CAM. RS runs off his shoulder. LS pulls the other centre-back away.',m:{lcb:[81,38],kata:[86,42],kby:[88,26],rcb:[89.5,29],esc:[78,35]}},
+{d:1.5,t:'CAM lofts it in behind. RS’s pace takes him clear.',b:{to:'kata',k:'loft'},m:{kata:[95,40],lcb:[88,40],lb:[88,50]}},
+{d:1.2,t:'RS does not shoot. He drives at the near post and drags the keeper across. LS attacks the six-yard box and CAM arrives on the edge.',m:{kata:[98,44],gk:[103.5,40],kby:[100.5,33],rcb:[98,29.5],lcb:[93,42],esc:[90,36]}},
 {d:.8,t:'Low ball across the six-yard box.',b:{to:'kby',k:'pass'}},
-{d:.6,t:'Kby taps it into the empty net.',b:{to:[105,34],k:'shot'}}]},
-{id:'third-man',name:'Third-man run',z:'C',sum:'Kata drops short and lays it off to Escanor. erickuz9946 makes the late run nobody tracks and squares it for Kby.',
+{d:.6,t:'LS taps it into the empty net.',b:{to:[105,34],k:'shot'}}]},
+{id:'third-man',name:'Third-man run',z:'C',sum:'RS drops short and lays it off to CAM. LDM makes the late run nobody tracks and squares it for LS.',
 hold:['baron'],ball:'eric',start:{eric:[54,30],esc:[70,36],malik:[66,10],curt:[66,58],kby:[82,27.5]},
 opp:{gk:['GK',[103,34]],rb:['RB',[82,14]],rcb:['CB',[85,29]],lcb:['CB',[85,40]],lb:['LB',[82,54]],cm:['CM',[70,28]],dm:['DM',[72,43]]},
 steps:[
-{d:1.2,t:'erickuz9946 plays into Kata, who drops short and pulls his centre-back out with him. Escanor moves into the space beside him.',b:{to:'kata',k:'pass'},m:{kata:[76,38],lcb:[80,39],esc:[79,31.5]}},
-{d:.9,t:'Kata lays it off first time to Escanor. erickuz9946 has already set off.',b:{to:'esc',k:'pass'},m:{cm:[74,27],eric:[64,32]}},
-{d:1.6,t:'Escanor slides it into the gap Kata left. erickuz9946 arrives late and unmarked: nobody tracked the third man.',b:{to:'eric',k:'pass'},m:{eric:[93,40],lcb:[82,41.5],kby:[96,29],rcb:[93,26],gk:[102,36]}},
-{d:1.2,t:'erickuz9946 drives at the near post and draws the keeper. Kby attacks the six-yard box. Escanor follows up on the edge.',m:{eric:[97,41],gk:[102.5,40.5],kby:[100,30],rcb:[97,26],esc:[88,34]}},
+{d:1.2,t:'LDM plays into RS, who drops short and pulls his centre-back out with him. CAM moves into the space beside him.',b:{to:'kata',k:'pass'},m:{kata:[76,38],lcb:[80,39],esc:[79,31.5]}},
+{d:.9,t:'RS lays it off first time to CAM. LDM has already set off.',b:{to:'esc',k:'pass'},m:{cm:[74,27],eric:[64,32]}},
+{d:1.6,t:'CAM slides it into the gap RS left. LDM arrives late and unmarked: nobody tracked the third man.',b:{to:'eric',k:'pass'},m:{eric:[93,40],lcb:[82,41.5],kby:[96,29],rcb:[93,26],gk:[102,36]}},
+{d:1.2,t:'LDM drives at the near post and draws the keeper. LS attacks the six-yard box. CAM follows up on the edge.',m:{eric:[97,41],gk:[102.5,40.5],kby:[100,30],rcb:[97,26],esc:[88,34]}},
 {d:.7,t:'Square pass past the keeper.',b:{to:'kby',k:'pass'}},
-{d:.6,t:'Kby taps it in.',b:{to:[105,32],k:'shot'}}]},
-{id:'cut-inside',name:'Malik cuts inside',z:'L',sum:'Malik takes on their full-back and drives inside, then slides it across goal for Kata. Curt drops back to guard against a counter.',
+{d:.6,t:'LS taps it in.',b:{to:[105,32],k:'shot'}}]},
+{id:'cut-inside',name:'LM cuts inside',z:'L',sum:'LM takes on their full-back and drives inside, then slides it across goal for RS. RM drops back to guard against a counter.',
 hold:['curt','baron'],ball:'khay',start:{malik:[62,8],curt:[62,58]},
 opp:{gk:['GK',[103,34]],rb:['RB',[80,14]],rcb:['CB',[85,29]],lcb:['CB',[85,40]],lb:['LB',[80,54]],cm:['CM',[72,22]],rw:['RW',[64,16]]},
 steps:[
-{d:1.2,t:'Ball on the left with Khay. Curt drops back toward halfway. Escanor shows in the lane for a pass inside.',m:{curt:[54,56],esc:[68,28],eric:[50,24]}},
-{d:1.2,t:'Khay finds Malik in the left channel. Escanor moves across to stay close to Malik.',b:{to:'malik',k:'pass'},m:{malik:[68,9],rw:[62,12],rb:[76,12],esc:[75,27]}},
-{c:['skill','Skill move, then cut inside','malik','DRIBBLE'],d:1.7,t:'Malik drives inside between their full-back and centre-back. Escanor stays available, so the centre-back can’t commit to Malik.',m:{malik:[85,23],rb:[82,19],rcb:[87,27],kby:[89,31],kata:[93,39],lcb:[90,36],esc:[82,33],eric:[66,24],cm:[78,28]}},
-{d:1.3,t:'Malik gets into the box. Kby drags a centre-back toward the penalty spot. Kata slips round the back to the far post.',m:{malik:[92,24],rb:[90,21],kby:[94,33],rcb:[93,29.5],kata:[101,38],lcb:[97,39],gk:[102,31],esc:[88,30]}},
+{d:1.2,t:'Ball on the left with LCB. RM drops back toward halfway. CAM shows in the lane for a pass inside.',m:{curt:[54,56],esc:[68,28],eric:[50,24]}},
+{d:1.2,t:'LCB finds LM in the left channel. CAM moves across to stay close to LM.',b:{to:'malik',k:'pass'},m:{malik:[68,9],rw:[62,12],rb:[76,12],esc:[75,27]}},
+{c:['skill','Skill move, then cut inside','malik','DRIBBLE'],d:1.7,t:'LM drives inside between their full-back and centre-back. CAM stays available, so the centre-back can’t commit to LM.',m:{malik:[85,23],rb:[82,19],rcb:[87,27],kby:[89,31],kata:[93,39],lcb:[90,36],esc:[82,33],eric:[66,24],cm:[78,28]}},
+{d:1.3,t:'LM gets into the box. LS drags a centre-back toward the penalty spot. RS slips round the back to the far post.',m:{malik:[92,24],rb:[90,21],kby:[94,33],rcb:[93,29.5],kata:[101,38],lcb:[97,39],gk:[102,31],esc:[88,30]}},
 {d:.8,t:'Low ball across goal, past the keeper.',b:{to:'kata',k:'pass'}},
-{d:.6,t:'Kata taps it in at the far post.',b:{to:[105,37],k:'shot'}}]},
-{id:'one-two',name:'Curt one-two',z:'R',sum:'Curt and Escanor play a one-two to get past the full-back. Curt reaches the byline and squares it for Kby at the near post.',
+{d:.6,t:'RS taps it in at the far post.',b:{to:[105,37],k:'shot'}}]},
+{id:'one-two',name:'RM one-two',z:'R',sum:'RM and CAM play a one-two to get past the full-back. RM reaches the byline and squares it for LS at the near post.',
 hold:['malik','baron'],ball:'baron',start:{baron:[47,40],curt:[64,59],malik:[58,12]},
 opp:{gk:['GK',[103,34]],rb:['RB',[80,14]],rcb:['CB',[85,29]],lcb:['CB',[85,40]],lb:['LB',[80,54]],dm:['DM',[72,40]],lw:['LW',[66,54]]},
 steps:[
-{d:1.2,t:'Baron plays it simple to Curt. Malik is the far wing-back, so he holds.',b:{to:'curt',k:'pass'},m:{curt:[68,60],lw:[64,55]}},
-{d:1,t:'Their full-back jumps out at Curt. Escanor is right there, and Curt plays it to him first time.',b:{to:'esc',k:'pass'},m:{lb:[74,58],esc:[74,46],dm:[74,42]}},
-{d:1.3,t:'Curt spins past the full-back. Escanor returns it first time into his run.',b:{to:'curt',k:'pass'},m:{curt:[86,61],lb:[78,58]}},
-{d:1.4,t:'Curt drives to the byline. Kby attacks the near post, Kata the far post. Escanor waits on the edge for a cut-back.',m:{curt:[99,54],lb:[90,58],kby:[100.5,39],lcb:[97,41],kata:[101,30],rcb:[97,28],gk:[103.5,34.5],esc:[90,44]}},
+{d:1.2,t:'RDM plays it simple to RM. LM is the far wing-back, so he holds.',b:{to:'curt',k:'pass'},m:{curt:[68,60],lw:[64,55]}},
+{d:1,t:'Their full-back jumps out at RM. CAM is right there, and RM plays it to him first time.',b:{to:'esc',k:'pass'},m:{lb:[74,58],esc:[74,46],dm:[74,42]}},
+{d:1.3,t:'RM spins past the full-back. CAM returns it first time into his run.',b:{to:'curt',k:'pass'},m:{curt:[86,61],lb:[78,58]}},
+{d:1.4,t:'RM drives to the byline. LS attacks the near post, RS the far post. CAM waits on the edge for a cut-back.',m:{curt:[99,54],lb:[90,58],kby:[100.5,39],lcb:[97,41],kata:[101,30],rcb:[97,28],gk:[103.5,34.5],esc:[90,44]}},
 {d:.7,t:'Low ball across the six-yard box.',b:{to:'kby',k:'pass'}},
-{d:.6,t:'Kby taps it in at the near post.',b:{to:[105,36.5],k:'shot'}}]},
-{id:'long-ball',name:'Beat their press',z:'B',sum:'They press our back line, so mint goes long to Kby. Kby flicks it on for Kata, who squares it for Malik arriving at the far post.',
+{d:.6,t:'LS taps it in at the near post.',b:{to:[105,36.5],k:'shot'}}]},
+{id:'long-ball',name:'Beat their press',z:'B',sum:'They press our back line, so GK goes long to LS. LS flicks it on for RS, who squares it for LM arriving at the far post.',
 hold:['baron','woman'],ball:'mint',start:{mint:[6,34],woman:[18,34],khay:[20,16],zaam:[20,52],eric:[32,28],baron:[30,40],malik:[50,10],curt:[44,60],esc:[46,34],kby:[60,30],kata:[60,38]},
 opp:{gk:['GK',[103,34]],st:['ST',[22,30]],st2:['ST',[22,40]],cm:['CM',[38,26]],rb:['RB',[56,12]],rcb:['CB',[64,27]],lcb:['CB',[65,41]],lb:['LB',[56,56]]},
 steps:[
-{d:2,t:'Their strikers press our back line. mint skips the trap and goes long to Kby. Escanor gets close to Kby for the knock-down.',b:{to:'kby',k:'loft'},m:{kby:[62,31],st:[12,32],st2:[13,37],cm:[37,24],esc:[56,36],kata:[64,36],malik:[60,15]}},
-{d:1.5,t:'Kby flicks it on with his head. Kata is already running in behind their centre-backs. Malik sprints forward as the inside forward.',b:{to:'kata',k:'loft'},m:{kata:[82,40],lcb:[78,43],rcb:[70,30],malik:[72,16],esc:[66,36]}},
-{d:1.8,t:'Kata drives at goal. Malik arrives at the far post. Escanor follows up on the edge.',m:{kata:[96,40],malik:[99,30],esc:[86,34],gk:[102,40.5],lcb:[92,44],kby:[82,30],rb:[86,20]}},
-{d:.7,t:'Kata squares it past the keeper.',b:{to:'malik',k:'pass'}},
-{d:.6,t:'Malik taps it in.',b:{to:[105,32],k:'shot'}}]},
-{id:'press-win',name:'Win it high',z:'T',sum:'Our press forces their centre-back to pass wide. Malik wins it, Kata breaks in behind and squares it for Kby.',
+{d:2,t:'Their strikers press our back line. GK skips the trap and goes long to LS. CAM gets close to LS for the knock-down.',b:{to:'kby',k:'loft'},m:{kby:[62,31],st:[12,32],st2:[13,37],cm:[37,24],esc:[56,36],kata:[64,36],malik:[60,15]}},
+{d:1.5,t:'LS flicks it on with his head. RS is already running in behind their centre-backs. LM sprints forward as the inside forward.',b:{to:'kata',k:'loft'},m:{kata:[82,40],lcb:[78,43],rcb:[70,30],malik:[72,16],esc:[66,36]}},
+{d:1.8,t:'RS drives at goal. LM arrives at the far post. CAM follows up on the edge.',m:{kata:[96,40],malik:[99,30],esc:[86,34],gk:[102,40.5],lcb:[92,44],kby:[82,30],rb:[86,20]}},
+{d:.7,t:'RS squares it past the keeper.',b:{to:'malik',k:'pass'}},
+{d:.6,t:'LM taps it in.',b:{to:[105,32],k:'shot'}}]},
+{id:'press-win',name:'Win it high',z:'T',sum:'Our press forces their centre-back to pass wide. LM wins it, RS breaks in behind and squares it for LS.',
 hold:['baron','curt'],ball:'rcb',start:{kby:[84,30],kata:[84,40],esc:[77,34],malik:[74,12],curt:[72,56],eric:[70,26],baron:[60,36],khay:[50,22],woman:[48,34],zaam:[50,46],mint:[30,34]},
 opp:{gk:['GK',[102,34]],rcb:['CB',[93,26]],lcb:['CB',[93,42]],rb:['RB',[88,8]],lb:['LB',[88,60]],dm:['DM',[80,34]],cm:['CM',[78,24]]},
 steps:[
-{d:1.2,t:'Their centre-back has it. Kby curves his run to block the pass across. Escanor sits on their DM.',m:{kby:[88,32],esc:[79,30.5]}},
-{d:1.3,t:'Press trigger: the pass to their right-back. Malik jumps, erickuz9946 steps onto their CM, Kby cuts off the back-pass.',b:{to:'rb',k:'pass'},m:{rb:[86,10],malik:[82,12],eric:[76,22],kby:[90,20],cm:[80,20]}},
-{d:.7,t:'Malik wins it. Escanor is already moving to show for him. Curt tucks in and Baron screens.',b:{to:'malik',k:'pass'},m:{malik:[85,12],rb:[84,9],curt:[64,48],baron:[58,36],esc:[86,24]}},
-{d:1.2,t:'Escanor’s movement pulls their DM. Malik slips Kata in behind.',b:{to:'kata',k:'pass'},m:{kata:[93,34],rcb:[96,24],lcb:[91,40],dm:[84,30]}},
-{d:1.1,t:'The keeper rushes out at Kata. Kby runs to the back post, and Escanor arrives on the edge.',m:{kata:[96,36],gk:[99.5,40],kby:[100,27],rcb:[97,24],lcb:[93,40],esc:[90,30]}},
+{d:1.2,t:'Their centre-back has it. LS curves his run to block the pass across. CAM sits on their DM.',m:{kby:[88,32],esc:[79,30.5]}},
+{d:1.3,t:'Press trigger: the pass to their right-back. LM jumps, LDM steps onto their CM, LS cuts off the back-pass.',b:{to:'rb',k:'pass'},m:{rb:[86,10],malik:[82,12],eric:[76,22],kby:[90,20],cm:[80,20]}},
+{d:.7,t:'LM wins it. CAM is already moving to show for him. RM tucks in and RDM screens.',b:{to:'malik',k:'pass'},m:{malik:[85,12],rb:[84,9],curt:[64,48],baron:[58,36],esc:[86,24]}},
+{d:1.2,t:'CAM’s movement pulls their DM. LM slips RS in behind.',b:{to:'kata',k:'pass'},m:{kata:[93,34],rcb:[96,24],lcb:[91,40],dm:[84,30]}},
+{d:1.1,t:'The keeper rushes out at RS. LS runs to the back post, and CAM arrives on the edge.',m:{kata:[96,36],gk:[99.5,40],kby:[100,27],rcb:[97,24],lcb:[93,40],esc:[90,30]}},
 {d:.7,t:'Square pass past the keeper.',b:{to:'kby',k:'pass'}},
-{d:.6,t:'Kby taps it in.',b:{to:[105,33],k:'shot'}}]},
+{d:.6,t:'LS taps it in.',b:{to:[105,33],k:'shot'}}]},
 {id:'counter-press',def:true,win:'eric',name:'Counter-press',z:'P',sum:'We lose it in their half. The nearest three hunt the ball for five seconds and win it back before they can break.',
 hold:['baron','curt'],ball:'esc',start:{mint:[12,34],khay:[42,20],woman:[38,34],zaam:[42,48],eric:[60,28],baron:[52,38],malik:[70,10],curt:[62,58],esc:[80,32],kby:[86,30],kata:[88,40]},
 opp:{gk:['GK',[103,34]],rcb:['CB',[90,28]],lcb:['CB',[91,40]],rb:['RB',[84,14]],lb:['LB',[84,56]],dm:['DM',[78,38]],cm:['CM',[74,26]]},
 steps:[
-{d:1,t:'Escanor\u2019s pass into Kby is cut out by their centre-back. The five-second counter-press starts now.',b:{to:'rcb',k:'pass'},m:{rcb:[89,29]}},
-{c:['sprint','Sprint to press','kby'],d:1.4,t:'The nearest three hunt the ball. Kby presses from the front, Escanor blocks the pass into their DM, Kata cuts off the other centre-back. Everyone else drops into shape.',m:{kby:[86.5,25.5],esc:[83,34],kata:[90,36],malik:[66,12],curt:[58,54],eric:[66,29],baron:[50,38]}},
-{d:1.2,t:'Trapped, their centre-back forces it into their CM. erickuz9946 is already moving to jump it.',b:{to:'cm',k:'pass'},m:{cm:[77,24],eric:[72,27]}},
-{d:.7,t:'erickuz9946 wins it back inside five seconds.',b:{to:'eric',k:'pass'},m:{eric:[75,25],cm:[78,21]}},
-{d:1,t:'Ball won high up the pitch. Straight into Escanor and attack again before they reset.',b:{to:'esc',k:'pass'},m:{esc:[84,32]}}]},
-{id:'recover',def:true,win:'zaam',name:'Press beaten: delay',z:'Q',sum:'They escape the press down our right while Curt is upfield. We delay, get numbers back, then tackle with cover.',
+{d:1,t:'CAM\u2019s pass into LS is cut out by their centre-back. The five-second counter-press starts now.',b:{to:'rcb',k:'pass'},m:{rcb:[89,29]}},
+{c:['sprint','Sprint to press','kby'],d:1.4,t:'The nearest three hunt the ball. LS presses from the front, CAM blocks the pass into their DM, RS cuts off the other centre-back. Everyone else drops into shape.',m:{kby:[86.5,25.5],esc:[83,34],kata:[90,36],malik:[66,12],curt:[58,54],eric:[66,29],baron:[50,38]}},
+{d:1.2,t:'Trapped, their centre-back forces it into their CM. LDM is already moving to jump it.',b:{to:'cm',k:'pass'},m:{cm:[77,24],eric:[72,27]}},
+{d:.7,t:'LDM wins it back inside five seconds.',b:{to:'eric',k:'pass'},m:{eric:[75,25],cm:[78,21]}},
+{d:1,t:'Ball won high up the pitch. Straight into CAM and attack again before they reset.',b:{to:'esc',k:'pass'},m:{esc:[84,32]}}]},
+{id:'recover',def:true,win:'zaam',name:'Press beaten: delay',z:'Q',sum:'They escape the press down our right while RM is upfield. We delay, get numbers back, then tackle with cover.',
 hold:['malik','baron'],ball:'lb',start:{curt:[84,60],esc:[82,46],kby:[88,32],kata:[90,40],eric:[68,32],baron:[54,40],malik:[58,14],khay:[44,22],woman:[40,34],zaam:[44,48],mint:[14,34]},
 opp:{gk:['GK',[103,34]],lb:['LB',[86,56]],lw:['LW',[76,58]],dm:['DM',[74,44]],cm:['CM',[70,28]],st:['ST',[50,30]],rcb:['CB',[92,30]]},
 steps:[
-{d:1.2,t:'Their left-back wins it off Curt and finds their winger in the space Curt left.',b:{to:'lw',k:'pass'},m:{lw:[70,60]}},
-{d:1.4,t:'Curt and Escanor chase, but the winger is away down our right. Now we stop pressing and protect the goal.',m:{lw:[60,60],curt:[72,61],esc:[70,52],dm:[66,46],st:[46,32]}},
-{c:['jockey','Jockey, show him down the line','zaam'],d:1.5,t:'Don\u2019t dive in. Zaamani steps out and shows him down the line, Baron drops in front of the back 3, Woman_thieff and Khay slide across, Malik tucks in to make a back 4.',m:{lw:[56,60],zaam:[52,56],baron:[48,44],woman:[42,40],khay:[40,30],malik:[44,20],st:[43.5,36.5],eric:[56,40],dm:[62,46]}},
-{c:['jockey','Jockey, wait for cover','zaam'],d:1.1,t:'He tries to cut inside. Baron is screening, so Zaamani can tackle with cover behind him. Curt is getting back.',m:{lw:[54,55],zaam:[51,52],curt:[62,60]}},
-{d:.7,t:'Zaamani wins it.',b:{to:'zaam',k:'pass'}},
-{d:.9,t:'Simple pass to Baron. Reset and go again.',b:{to:'baron',k:'pass'}}]},
-{id:'over-the-top',def:true,win:'mint',name:'Ball over the top',z:'H',sum:'They win it and go long behind our high line. The back 3 drop together and mint sweeps up.',
+{d:1.2,t:'Their left-back wins it off RM and finds their winger in the space RM left.',b:{to:'lw',k:'pass'},m:{lw:[70,60]}},
+{d:1.4,t:'RM and CAM chase, but the winger is away down our right. Now we stop pressing and protect the goal.',m:{lw:[60,60],curt:[72,61],esc:[70,52],dm:[66,46],st:[46,32]}},
+{c:['jockey','Jockey, show him down the line','zaam'],d:1.5,t:'Don\u2019t dive in. RCB steps out and shows him down the line, RDM drops in front of the back 3, CB and LCB slide across, LM tucks in to make a back 4.',m:{lw:[56,60],zaam:[52,56],baron:[48,44],woman:[42,40],khay:[40,30],malik:[44,20],st:[43.5,36.5],eric:[56,40],dm:[62,46]}},
+{c:['jockey','Jockey, wait for cover','zaam'],d:1.1,t:'He tries to cut inside. RDM is screening, so RCB can tackle with cover behind him. RM is getting back.',m:{lw:[54,55],zaam:[51,52],curt:[62,60]}},
+{d:.7,t:'RCB wins it.',b:{to:'zaam',k:'pass'}},
+{d:.9,t:'Simple pass to RDM. Reset and go again.',b:{to:'baron',k:'pass'}}]},
+{id:'over-the-top',def:true,win:'mint',name:'Ball over the top',z:'H',sum:'They win it and go long behind our high line. The back 3 drop together and GK sweeps up.',
 hold:['baron'],ball:'cm',start:{mint:[22,34],khay:[46,22],woman:[44,34],zaam:[46,46],eric:[58,28],baron:[54,40],malik:[70,10],curt:[70,58],esc:[74,34],kby:[86,30],kata:[86,39]},
 opp:{gk:['GK',[103,34]],cm:['CM',[66,34]],dm:['DM',[70,42]],st:['ST',[48,29]],st2:['ST',[49,41]]},
 steps:[
 {d:1,t:'They win it in midfield and look straight for the ball over the top of our high line.',m:{cm:[64,33],baron:[58,37],eric:[60,29]}},
-{c:['sprint','Drop together, stay level','woman','DROP'],d:1.2,t:'Woman_thieff calls it: the back 3 drop together and stay level, nobody steps up alone. mint reads it early and comes off his line.',m:{khay:[40,23],woman:[38,33],zaam:[40,45],st:[40,28],st2:[42,40],mint:[27,34]}},
+{c:['sprint','Drop together, stay level','woman','DROP'],d:1.2,t:'CB calls it: the back 3 drop together and stay level, nobody steps up alone. GK reads it early and comes off his line.',m:{khay:[40,23],woman:[38,33],zaam:[40,45],st:[40,28],st2:[42,40],mint:[27,34]}},
 {d:1.6,t:'The ball goes in behind. Their striker races onto it.',b:{to:[24,30],k:'loft'},m:{st:[30,28],woman:[32,32.5],khay:[35,24],zaam:[35,43],st2:[38,40]}},
 {d:.8,t:'mint, our sweeper keeper, gets there first.',b:{to:'mint',k:'pass'},m:{mint:[24,31],st:[28,27.5]}},
-{d:1,t:'Quick throw out to Zaamani. We are back in possession.',b:{to:'zaam',k:'pass'}}]},
-{id:'left-overload',def:true,win:'eric',name:'Overload on our left',z:'L2',sum:'Malik is caught upfield and they attack Khay two against one. We double up, shift across and trap them on the touchline.',
+{d:1,t:'Quick throw out to RCB. We are back in possession.',b:{to:'zaam',k:'pass'}}]},
+{id:'left-overload',def:true,win:'eric',name:'Overload on our left',z:'L2',sum:'LM is caught upfield and they attack LCB two against one. We double up, shift across and trap them on the touchline.',
 hold:['curt','baron'],ball:'rb',start:{malik:[80,12],khay:[46,22],woman:[42,34],zaam:[46,46],eric:[62,28],baron:[54,40],curt:[60,56],esc:[76,34],kby:[86,30],kata:[86,40],mint:[16,34]},
 opp:{gk:['GK',[103,34]],rb:['RB',[74,9]],rw:['RW',[60,10]],cm:['CM',[66,24]],st:['ST',[48,32]]},
 steps:[
-{d:1.2,t:'We lose it on the left with Malik high up the pitch. Their right-back finds the winger straight away.',b:{to:'rw',k:'pass'},m:{rw:[58,10],malik:[76,13]}},
-{c:['sprint','Sprint back to double up','eric'],d:1.5,t:'Two of them against Khay. erickuz9946 sprints back to double up, Baron shifts across, Curt tucks in to make a back 4. Malik races back.',m:{rw:[52,12],rb:[62,7],khay:[47,15],eric:[55,18],baron:[50,32],woman:[42,30],zaam:[42,42],curt:[46,52],st:[44,35],cm:[60,24],malik:[66,11]}},
-{d:1.1,t:'The winger plays it back to the overlapping full-back. Malik is back to meet him.',b:{to:'rb',k:'pass'},m:{rb:[56,7],malik:[60,10]}},
-{c:['jockey','Jockey, trap him on the line','malik'],d:1.1,t:'The full-back is trapped against the touchline by Malik and erickuz9946.',m:{rb:[54,5],malik:[56.5,8.5],eric:[51,9],rw:[49,19],khay:[45,15]}},
-{d:.7,t:'erickuz9946 wins it.',b:{to:'eric',k:'pass'}},
-{d:1,t:'Out to Baron, who stayed central. Switch play away from the crowd.',b:{to:'baron',k:'pass'}}]},
-{id:'short-corner',g:'set',name:'Short corner routine',z:'K',sum:'Your routine: short to Escanor at the flag, out to Malik, back to Curt. Curt crosses long to the back post, Woman_thieff heads it back and Zaamani scores from the spot.',
+{d:1.2,t:'We lose it on the left with LM high up the pitch. Their right-back finds the winger straight away.',b:{to:'rw',k:'pass'},m:{rw:[58,10],malik:[76,13]}},
+{c:['sprint','Sprint back to double up','eric'],d:1.5,t:'Two of them against LCB. LDM sprints back to double up, RDM shifts across, RM tucks in to make a back 4. LM races back.',m:{rw:[52,12],rb:[62,7],khay:[47,15],eric:[55,18],baron:[50,32],woman:[42,30],zaam:[42,42],curt:[46,52],st:[44,35],cm:[60,24],malik:[66,11]}},
+{d:1.1,t:'The winger plays it back to the overlapping full-back. LM is back to meet him.',b:{to:'rb',k:'pass'},m:{rb:[56,7],malik:[60,10]}},
+{c:['jockey','Jockey, trap him on the line','malik'],d:1.1,t:'The full-back is trapped against the touchline by LM and LDM.',m:{rb:[54,5],malik:[56.5,8.5],eric:[51,9],rw:[49,19],khay:[45,15]}},
+{d:.7,t:'LDM wins it.',b:{to:'eric',k:'pass'}},
+{d:1,t:'Out to RDM, who stayed central. Switch play away from the crowd.',b:{to:'baron',k:'pass'}}]},
+{id:'short-corner',g:'set',name:'Short corner routine',z:'K',sum:'Your routine: short to CAM at the flag, out to LM, back to RM. RM crosses long to the back post, CB heads it back and RCB scores from the spot.',
 hold:['khay','baron'],ball:'curt',bp:[104.6,67.4],start:{mint:[10,34],curt:[103,66],esc:[99,64],malik:[92,58],woman:[101,27],zaam:[94,33],kby:[100,34],kata:[87,34],eric:[100,41],khay:[60,30],baron:[58,40]},
 opp:{gk:['GK',[103.5,31]],m1:['D',[97,23.5]],m2:['D',[98,37.5]],m3:['D',[103,43.5]],m4:['D',[100,60.5]],m5:['D',[90,37]],m6:['D',[96,29]]},
 steps:[
-{d:1,t:'Set-up: Woman_thieff at the far post, Zaamani near the penalty spot, Kby in the six-yard box, Kata at the front of the box, erickuz9946 at the near post. Curt plays it short to Escanor at the flag.',b:{to:'esc',k:'pass'}},
-{d:1,t:'Escanor plays it back out to Malik on the edge.',b:{to:'malik',k:'pass'}},
-{d:1.1,t:'Malik finds Curt, who has stepped infield. Their defence has shifted toward the ball.',b:{to:'curt',k:'pass'},m:{curt:[100,56],m4:[97,63],esc:[102,64.5]}},
-{d:1.5,t:'Curt crosses long to the back post. Woman_thieff attacks it. Their keeper follows the ball across.',b:{to:'woman',k:'cross'},m:{woman:[100,26],gk:[103,28.5]}},
-{d:.9,t:'Woman_thieff heads it back across into the box. Zaamani arrives at the penalty spot.',b:{to:'zaam',k:'pass'}},
-{c:['shot','First-time shot, low and hard'],d:.7,t:'Zaamani hits it first time. The keeper is stranded at the far post.',b:{to:[105,35.5],k:'shot'}}]},
-{id:'near-post-corner',g:'set',name:'Near-post flick',z:'K',sum:'Kby attacks the near post and flicks the inswinger across the six-yard box. Woman_thieff taps it in at the back post.',
+{d:1,t:'Set-up: CB at the far post, RCB near the penalty spot, LS in the six-yard box, RS at the front of the box, LDM at the near post. RM plays it short to CAM at the flag.',b:{to:'esc',k:'pass'}},
+{d:1,t:'CAM plays it back out to LM on the edge.',b:{to:'malik',k:'pass'}},
+{d:1.1,t:'LM finds RM, who has stepped infield. Their defence has shifted toward the ball.',b:{to:'curt',k:'pass'},m:{curt:[100,56],m4:[97,63],esc:[102,64.5]}},
+{d:1.5,t:'RM crosses long to the back post. CB attacks it. Their keeper follows the ball across.',b:{to:'woman',k:'cross'},m:{woman:[100,26],gk:[103,28.5]}},
+{d:.9,t:'CB heads it back across into the box. RCB arrives at the penalty spot.',b:{to:'zaam',k:'pass'}},
+{c:['shot','First-time shot, low and hard'],d:.7,t:'RCB hits it first time. The keeper is stranded at the far post.',b:{to:[105,35.5],k:'shot'}}]},
+{id:'near-post-corner',g:'set',name:'Near-post flick',z:'K',sum:'LS attacks the near post and flicks the inswinger across the six-yard box. CB taps it in at the back post.',
 hold:['khay','baron'],ball:'curt',bp:[104.6,67.4],start:{mint:[10,34],curt:[103,66],kby:[96,38],eric:[101.5,36],woman:[101,27.5],zaam:[92,31],kata:[93,42.5],esc:[86,36],malik:[88,56],khay:[60,30],baron:[58,40]},
 opp:{gk:['GK',[104,32]],m1:['D',[97,44]],m2:['D',[98,24.5]],m3:['D',[95,34]],m4:['D',[90,40]],m5:['D',[99,62]]},
 steps:[
-{c:['sprint','Sprint to the near post','kby'],d:1.2,t:'Kby starts deep, then sprints to the near post. erickuz9946 stands in front of the keeper. Escanor waits on the edge for anything cleared.',m:{kby:[100,42]}},
-{d:1.2,t:'Curt whips an inswinger to the near post.',b:{to:'kby',k:'cross'}},
-{d:1,t:'Kby flicks it on across the six-yard box, over the keeper.',b:{to:'woman',k:'loft'},m:{woman:[101,29.5],m2:[98,26],gk:[104,38.5]}},
-{d:.6,t:'Woman_thieff taps it in at the back post.',b:{to:[105,31],k:'shot'}}]},
-{id:'wide-free-kick',g:'set',name:'Wide free kick',z:'F',sum:'Free kick on the right. Our runners hold the line, then attack the space in front of the keeper. Kby heads it down for Woman_thieff.',
+{c:['sprint','Sprint to the near post','kby'],d:1.2,t:'LS starts deep, then sprints to the near post. LDM stands in front of the keeper. CAM waits on the edge for anything cleared.',m:{kby:[100,42]}},
+{d:1.2,t:'RM whips an inswinger to the near post.',b:{to:'kby',k:'cross'}},
+{d:1,t:'LS flicks it on across the six-yard box, over the keeper.',b:{to:'woman',k:'loft'},m:{woman:[101,29.5],m2:[98,26],gk:[104,38.5]}},
+{d:.6,t:'CB taps it in at the back post.',b:{to:[105,31],k:'shot'}}]},
+{id:'wide-free-kick',g:'set',name:'Wide free kick',z:'F',sum:'Free kick on the right. Our runners hold the line, then attack the space in front of the keeper. LS heads it down for CB.',
 hold:['khay','baron'],ball:'curt',bp:[84,58.5],start:{mint:[12,34],curt:[82.5,57],kby:[91,28],woman:[91,34],zaam:[91,40],kata:[90,46],eric:[84,36],esc:[86,47],malik:[82,22],khay:[60,30],baron:[60,40]},
 opp:{gk:['GK',[103,34]],d1:['D',[94.5,29]],d2:['D',[94.5,35]],d3:['D',[94.5,41]],d4:['D',[94,47]],w1:['W',[87,54]],w2:['W',[88,51]]},
 steps:[
 {c:['sprint','Hold the line, then sprint','kby'],d:1.2,t:'Our runners hold the line level with their defenders, so nobody is offside. Then everyone sprints toward goal at the same moment.',m:{kby:[99,28],woman:[99,34],zaam:[99,40],kata:[97,46],d1:[97,24.5],d2:[96,33],d3:[96,43],d4:[95,49.5]}},
-{d:1.4,t:'Curt whips it into the space between their defenders and the keeper, aimed at the back post.',b:{to:'kby',k:'cross'},m:{kby:[100,27],d1:[98,23.5],gk:[103.5,39]}},
-{d:.9,t:'Kby heads it down across the six-yard box.',b:{to:'woman',k:'pass'},m:{woman:[101,33.5]}},
-{d:.6,t:'Woman_thieff taps it in.',b:{to:[105,33.5],k:'shot'}}]},
-{id:'edge-free-kick',g:'set',name:'Edge-of-box free kick',z:'F',sum:'Central free kick 25 metres out. Escanor dummies, Kata spins out of the end of the wall, and Curt rolls it into his run. Kata squares it for Kby.',
+{d:1.4,t:'RM whips it into the space between their defenders and the keeper, aimed at the back post.',b:{to:'kby',k:'cross'},m:{kby:[100,27],d1:[98,23.5],gk:[103.5,39]}},
+{d:.9,t:'LS heads it down across the six-yard box.',b:{to:'woman',k:'pass'},m:{woman:[101,33.5]}},
+{d:.6,t:'CB taps it in.',b:{to:[105,33.5],k:'shot'}}]},
+{id:'edge-free-kick',g:'set',name:'Edge-of-box free kick',z:'F',sum:'Central free kick 25 metres out. CAM dummies, RS spins out of the end of the wall, and RM rolls it into his run. RS squares it for LS.',
 hold:['khay','baron'],ball:'curt',bp:[78.5,34.5],start:{mint:[12,34],curt:[77,36],esc:[76,31],kata:[87,40],kby:[93,24],woman:[91,48],zaam:[84,46],eric:[82,28],malik:[78,14],khay:[60,30],baron:[62,40]},
 opp:{gk:['GK',[102,34]],w1:['W',[87,30.5]],w2:['W',[87,33.7]],w3:['W',[87,36.9]],d1:['D',[95,28]],d2:['D',[95,38]]},
 steps:[
-{c:['sprint','Run over the ball (dummy)','esc','DUMMY'],d:1,t:'Escanor runs over the ball as a dummy. The wall and the keeper react to him.',m:{esc:[81,38],gk:[101,32]}},
-{d:1.3,t:'Kata spins out of the end of the wall. Curt slides it into his run. Kby attacks the six-yard box.',b:{to:'kata',k:'pass'},m:{kata:[92,42],d2:[95,40.5],kby:[99,29],d1:[96,26.5]}},
-{d:1.1,t:'Kata takes it toward the byline and draws the keeper to the near post.',m:{kata:[99,44],gk:[104,40],d2:[96,43],kby:[100.5,31],d1:[97,29]}},
+{c:['sprint','Run over the ball (dummy)','esc','DUMMY'],d:1,t:'CAM runs over the ball as a dummy. The wall and the keeper react to him.',m:{esc:[81,38],gk:[101,32]}},
+{d:1.3,t:'RS spins out of the end of the wall. RM slides it into his run. LS attacks the six-yard box.',b:{to:'kata',k:'pass'},m:{kata:[92,42],d2:[95,40.5],kby:[99,29],d1:[96,26.5]}},
+{d:1.1,t:'RS takes it toward the byline and draws the keeper to the near post.',m:{kata:[99,44],gk:[104,40],d2:[96,43],kby:[100.5,31],d1:[97,29]}},
 {d:.7,t:'Square pass across the six-yard box.',b:{to:'kby',k:'pass'}},
-{d:.6,t:'Kby taps it in.',b:{to:[105,32],k:'shot'}}]},
-{id:'defend-corner',g:'set',def:true,win:'kby',name:'Defending a corner',z:'DK',sum:'Zonal at the near post and six-yard box, man-marking on their runners. Kby wins it and Escanor starts the counter for Kata.',
+{d:.6,t:'LS taps it in.',b:{to:[105,32],k:'shot'}}]},
+{id:'defend-corner',g:'set',def:true,win:'kby',name:'Defending a corner',z:'DK',sum:'Zonal at the near post and six-yard box, man-marking on their runners. LS wins it and CAM starts the counter for RS.',
 hold:['kata'],ball:'ck',bp:[0.4,67.6],start:{mint:[1.5,34],kby:[3,39],woman:[4.5,35.5],zaam:[5,30],khay:[10,36],baron:[10,30],eric:[12,42],esc:[17,34],malik:[12,24],curt:[6,60],kata:[40,40]},
 opp:{ck:['CK',[1.5,66.5]],a1:['A',[13,27]],a2:['A',[13,37]],a3:['A',[15,44]],a4:['A',[15,21]]},
 steps:[
-{c:['jockey','Pick up your runner','baron','MARKING'],d:1.3,t:'Kby guards the near post, Woman_thieff and Zaamani hold the six-yard box. Baron, Khay, erickuz9946 and Malik follow their runners. Kata stays up for the counter.',m:{a1:[7,32.5],baron:[9,29.5],a2:[8,38],khay:[11,40],a3:[10,45],eric:[13,47],a4:[10,25.5],malik:[13,26]}},
+{c:['jockey','Pick up your runner','baron','MARKING'],d:1.3,t:'LS guards the near post, CB and RCB hold the six-yard box. RDM, LCB, LDM and LM follow their runners. RS stays up for the counter.',m:{a1:[7,32.5],baron:[9,29.5],a2:[8,38],khay:[11,40],a3:[10,45],eric:[13,47],a4:[10,25.5],malik:[13,26]}},
 {d:1.3,t:'Inswinging cross toward the near post.',b:{to:'kby',k:'cross'}},
-{c:['clear','Headed clearance to Escanor','kby','CLEARANCE'],d:1.1,t:'Kby is first to it in his zone and heads it clear to Escanor on the edge.',b:{to:'esc',k:'loft'},m:{esc:[18,36]}},
-{d:1.5,t:'Escanor sends Kata away on the counter.',b:{to:'kata',k:'loft'},m:{kata:[52,44]}}]}
+{c:['clear','Headed clearance to CAM','kby','CLEARANCE'],d:1.1,t:'LS is first to it in his zone and heads it clear to CAM on the edge.',b:{to:'esc',k:'loft'},m:{esc:[18,36]}},
+{d:1.5,t:'CAM sends RS away on the counter.',b:{to:'kata',k:'loft'},m:{kata:[52,44]}}]}
 ];
 const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,svg=$('pitch'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 {let s='';for(let k=0;k<14;k++)s+=`<rect x="${k*7.5}" y="0" width="7.5" height="68" fill="${k%2?'#2f6a3f':'#336f43'}"/>`;
@@ -531,40 +532,40 @@ s+=`<g class="ln"><rect x="0" y="0" width="105" height="68"/><line x1="52.5" y1=
 let si=0,S,kf,i=0,j=-1,t=0,play=false,spd=1,last=performance.now(),wait=0,els={},sel=null,opts={lab:true,opt:true,hold:true,zone:true,err:true,all:true},loop=true;
 const ease=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2,lerp=(a,b,e)=>[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e],off=q=>[q[0]+1.3,q[1]+1.1];
 const ERR={
-switch:[[1,'malik',[76,10],'Malik bombs on as well. Both wing-backs are high, so one interception and they counter three against three.','Ball on the right: Malik drops to halfway.'],
- [2,'esc',[74,34],'Escanor stays central behind their DM. Curt has no pass inside, so their full-back can show him down the line.','Move to the ball side so Curt always has the inside pass.'],
- [3,'kata',[95,27],'Kata drifts to the back post with Kby. Both strikers in one spot, nobody for the knock-down.','One near post, one far post. Never the same spot.']],
-through:[[0,'curt',[82,60],'Curt pushes past Escanor. Ball is central, so if we lose it their winger runs into the space behind him.','Ball central: both wing-backs level with Escanor.'],
- [2,'kata',[90,43],'Kata goes too early and is beyond the centre-back. Offside, move dead.','Stay on his shoulder and go when Escanor takes his touch.'],
- [4,'kby',[90,29],'Kby jogs in and arrives late. The square ball across the six-yard box has nobody to finish it.','Sprint into the six-yard box the moment Kata is clear.']],
-'third-man':[[1,'eric',[55,30],'erickuz9946 waits to see what happens. By the time he runs, Escanor has nobody to slide in.','Go before Escanor receives, not after.'],
- [2,'baron',[66,38],'Baron joins the attack too. Lose it now and nobody screens the back 3.','Baron always stays: he is our rest defence.']],
-'cut-inside':[[0,'curt',[70,58],'Curt stays high on the far side. If Malik loses it, they counter into the space behind Curt.','Ball on the left: Curt drops to halfway.'],
- [3,'kata',[95,37],'Kata stops at the near post next to Kby. The far-post tap-in is empty.','Take the back post when the ball comes from the left.']],
-'one-two':[[1,'esc',[66,40],'Escanor is too far away. Curt needs a touch to find him and their full-back closes him down.','Be within 10 m of Curt, ready for a first-time pass.'],
- [3,'esc',[97,45],'Escanor runs into the box with the strikers. Nobody on the edge for the cut-back or the rebound.','Hold the edge of the box.']],
-'long-ball':[[0,'esc',[45,34],'Escanor stays deep with the defenders. Kby wins the header but nobody is near him for the knock-down.','Get close to Kby before the ball lands.'],
- [2,'malik',[80,12],'Malik stops out wide. The square ball has nobody at the far post.','Attack the far post every time Kata goes through.']],
-'press-win':[[1,'kby',[91,29],'Kby runs straight at the centre-back. The pass across is open and our press is beaten.','Curve your run to block the pass to the other centre-back.'],
- [1,'eric',[66,26],'erickuz9946 does not step up. Their CM is free and they play straight through Malik.','Step onto their CM when the press starts.']],
-'counter-press':[[1,'esc',[86,28],'Escanor joins the chase on the ball. Their DM is free, and one pass breaks the press.','Block the pass into their DM instead.'],
- [1,'baron',[62,36],'Baron pushes up to press as well. If they escape, there is no screen in front of the back 3.','Only the nearest three press. Baron holds.']],
-recover:[[2,'zaam',[55.5,58.5],'Zaamani dives in. One touch past him and their winger is through on mint.','Jockey and show him down the line until cover arrives.'],
- [2,'malik',[58,14],'Malik stays high on the left. We only have three at the back against their runners.','Tuck in and make a back four.']],
-'over-the-top':[[1,'woman',[45,34],'Woman_thieff steps up on his own to catch them offside. The other two drop, the line is broken and their striker is on.','Drop together, stay level.'],
+switch:[[1,'malik',[76,10],'LM bombs on as well. Both wing-backs are high, so one interception and they counter three against three.','Ball on the right: LM drops to halfway.'],
+ [2,'esc',[74,34],'CAM stays central behind their DM. RM has no pass inside, so their full-back can show him down the line.','Move to the ball side so RM always has the inside pass.'],
+ [3,'kata',[95,27],'RS drifts to the back post with LS. Both strikers in one spot, nobody for the knock-down.','One near post, one far post. Never the same spot.']],
+through:[[0,'curt',[82,60],'RM pushes past CAM. Ball is central, so if we lose it their winger runs into the space behind him.','Ball central: both wing-backs level with CAM.'],
+ [2,'kata',[90,43],'RS goes too early and is beyond the centre-back. Offside, move dead.','Stay on his shoulder and go when CAM takes his touch.'],
+ [4,'kby',[90,29],'LS jogs in and arrives late. The square ball across the six-yard box has nobody to finish it.','Sprint into the six-yard box the moment RS is clear.']],
+'third-man':[[1,'eric',[55,30],'LDM waits to see what happens. By the time he runs, CAM has nobody to slide in.','Go before CAM receives, not after.'],
+ [2,'baron',[66,38],'RDM joins the attack too. Lose it now and nobody screens the back 3.','RDM always stays: he is our rest defence.']],
+'cut-inside':[[0,'curt',[70,58],'RM stays high on the far side. If LM loses it, they counter into the space behind RM.','Ball on the left: RM drops to halfway.'],
+ [3,'kata',[95,37],'RS stops at the near post next to LS. The far-post tap-in is empty.','Take the back post when the ball comes from the left.']],
+'one-two':[[1,'esc',[66,40],'CAM is too far away. RM needs a touch to find him and their full-back closes him down.','Be within 10 m of RM, ready for a first-time pass.'],
+ [3,'esc',[97,45],'CAM runs into the box with the strikers. Nobody on the edge for the cut-back or the rebound.','Hold the edge of the box.']],
+'long-ball':[[0,'esc',[45,34],'CAM stays deep with the defenders. LS wins the header but nobody is near him for the knock-down.','Get close to LS before the ball lands.'],
+ [2,'malik',[80,12],'LM stops out wide. The square ball has nobody at the far post.','Attack the far post every time RS goes through.']],
+'press-win':[[1,'kby',[91,29],'LS runs straight at the centre-back. The pass across is open and our press is beaten.','Curve your run to block the pass to the other centre-back.'],
+ [1,'eric',[66,26],'LDM does not step up. Their CM is free and they play straight through LM.','Step onto their CM when the press starts.']],
+'counter-press':[[1,'esc',[86,28],'CAM joins the chase on the ball. Their DM is free, and one pass breaks the press.','Block the pass into their DM instead.'],
+ [1,'baron',[62,36],'RDM pushes up to press as well. If they escape, there is no screen in front of the back 3.','Only the nearest three press. RDM holds.']],
+recover:[[2,'zaam',[55.5,58.5],'RCB dives in. One touch past him and their winger is through on GK.','Jockey and show him down the line until cover arrives.'],
+ [2,'malik',[58,14],'LM stays high on the left. We only have three at the back against their runners.','Tuck in and make a back four.']],
+'over-the-top':[[1,'woman',[45,34],'CB steps up on his own to catch them offside. The other two drop, the line is broken and their striker is on.','Drop together, stay level.'],
  [1,'mint',[12,34],'mint stays on his line. The ball in behind becomes a race he cannot win.','Come off your line early and sweep.']],
-'left-overload':[[1,'eric',[63,28],'erickuz9946 does not get back. Khay is one against two and has to guess.','Sprint back and double up on the winger.'],
- [1,'curt',[60,56],'Curt stays upfield. When they switch play we are three at the back.','Tuck in and make a back four.']],
-'short-corner':[[0,'khay',[86,30],'Khay goes up for the corner too. Only Baron is back, so one clearance and they are two against one.','Khay and Baron stay back on every corner.'],
- [3,'zaam',[100,34],'Zaamani runs into the six-yard box. Nobody is on the penalty spot for the header back.','Hold the penalty spot and wait for the knock-down.']],
-'near-post-corner':[[0,'kby',[96,38],'Kby stands still. Their marker reaches the near post first.','Start deep, then sprint as Curt runs up.'],
- [0,'esc',[96,35],'Escanor goes into the crowd. Nobody on the edge for the clearance.','Stay on the edge of the box.']],
-'wide-free-kick':[[0,'eric',[94,38],'erickuz9946 runs into the box as well. Nobody on the edge for the second ball.','Hold the edge for anything headed out.'],
- [1,'malik',[92,22],'Malik joins the box. Khay and Baron are alone against a counter.','The far wing-back holds near halfway.']],
-'edge-free-kick':[[1,'kata',[88,40],'Kata spins too late and the keeper sees the pass coming.','Spin out of the wall as Escanor runs over the ball.'],
- [1,'kby',[93,24],'Kby waits at the back post. The square ball needs him in the six-yard box.','Attack the six-yard box as Kata receives.']],
-'defend-corner':[[0,'kata',[13,40],'Kata drops back to defend. No outlet, so every clearance comes straight back.','Kata stays up on halfway for the counter.'],
- [0,'baron',[12,28],'Baron watches the ball and loses his runner, who gets goal-side.','Stay touch-tight and goal-side of your runner.']]
+'left-overload':[[1,'eric',[63,28],'LDM does not get back. LCB is one against two and has to guess.','Sprint back and double up on the winger.'],
+ [1,'curt',[60,56],'RM stays upfield. When they switch play we are three at the back.','Tuck in and make a back four.']],
+'short-corner':[[0,'khay',[86,30],'LCB goes up for the corner too. Only RDM is back, so one clearance and they are two against one.','LCB and RDM stay back on every corner.'],
+ [3,'zaam',[100,34],'RCB runs into the six-yard box. Nobody is on the penalty spot for the header back.','Hold the penalty spot and wait for the knock-down.']],
+'near-post-corner':[[0,'kby',[96,38],'LS stands still. Their marker reaches the near post first.','Start deep, then sprint as RM runs up.'],
+ [0,'esc',[96,35],'CAM goes into the crowd. Nobody on the edge for the clearance.','Stay on the edge of the box.']],
+'wide-free-kick':[[0,'eric',[94,38],'LDM runs into the box as well. Nobody on the edge for the second ball.','Hold the edge for anything headed out.'],
+ [1,'malik',[92,22],'LM joins the box. LCB and RDM are alone against a counter.','The far wing-back holds near halfway.']],
+'edge-free-kick':[[1,'kata',[88,40],'RS spins too late and the keeper sees the pass coming.','Spin out of the wall as CAM runs over the ball.'],
+ [1,'kby',[93,24],'LS waits at the back post. The square ball needs him in the six-yard box.','Attack the six-yard box as RS receives.']],
+'defend-corner':[[0,'kata',[13,40],'RS drops back to defend. No outlet, so every clearance comes straight back.','RS stays up on halfway for the counter.'],
+ [0,'baron',[12,28],'RDM watches the ball and loses his runner, who gets goal-side.','Stay touch-tight and goal-side of your runner.']]
 };
 const errsFor=c=>(ERR[S.id]||[]).filter(e=>e[0]===c);
 const TPL_A=[['GK',102,34],['RB',86,14],['CB',90,28],['CB',90,40],['LB',86,54],['CM',76,24],['DM',78,34],['CM',76,44],['RW',62,12],['ST',58,34],['LW',62,56]];
@@ -597,7 +598,7 @@ function inStep(k){if(!ME)return false;const st=S.steps[k];return!!(st&&((st.m&&
 function profile(){const box=$('mep');if(!ME){box.classList.remove('show');return}const d=P[ME],r=R[ME],pf=PROF[ME];box.classList.add('show');
  const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  const mis=[];SC.forEach((sc,k)=>(ERR[sc.id]||[]).forEach(e=>{if(e[1]===ME)mis.push([k,e])}));
- box.innerHTML=`<div class="mep"><div class="nb2">${d[1]}</div><div><div class="ph" style="margin:0">YOUR PLAYBOOK</div><h2>${esc(d[0])} · ${esc(d[2])}</h2><p>${esc(r[1])} · ${r[2].map(esc).join(', ')}. ${esc(d[3])}</p></div><a href="${location.pathname}${location.hash}">Whole team view</a></div>
+ box.innerHTML=`<div class="mep"><div class="nb2">${d[1]}</div><div><div class="ph" style="margin:0">YOUR PLAYBOOK</div><h2>${esc(d[2])}</h2><p>${esc(r[1])} · ${r[2].map(esc).join(', ')}. ${esc(d[3])}</p></div><a href="${location.pathname}${location.hash}">Whole team view</a></div>
  <div class="mecols"><div><div class="ph">WITH THE BALL</div>${li(pf.ip)}</div><div><div class="ph">WITHOUT THE BALL</div>${li(pf.op)}</div><div><div class="ph">SET PIECES</div>${li(pf.sp)}</div><div class="dn"><div class="ph">NEVER</div>${li(pf.dont)}</div></div>
  ${mis.length?`<div class="memis"><div class="ph">YOUR COMMON MISTAKES · TAP TO SEE THEM ON THE PITCH</div><div class="row">${mis.map(([k,e],n)=>`<button data-n="${n}"><i>${esc(SC[k].name)}</i>${esc(e[3])}</button>`).join('')}</div></div>`:''}
  <p class="fine">Your player has the gold ring. Gold <b style="color:#e2b33c">YOUR JOB</b> boxes under each step tell you what to do. In 3D, the <b>Me</b> camera follows you.</p>`;
@@ -801,8 +802,8 @@ if(!id){pc.classList.remove('show');return}const us=id in P,d=us?P[id]:null;
 pc.innerHTML=`<div class="av" style="background:${us?'var(--us)':'var(--op)'}">${us?d[1]:''}</div><div><div class="role"></div><h3></h3><p></p></div><button aria-label="Close player card">✕</button>`;
 pc.querySelector('.role').textContent=us?`${d[2]} · ${R[id][1].toUpperCase()}`:'OPPONENT';if(us)pc.querySelector('p').insertAdjacentHTML('afterend',`<div class="pls">${R[id][2].map(x=>`<span class="pl">${x}</span>`).join('')}</div>`);pc.querySelector('h3').textContent=onm(id);pc.querySelector('p').textContent=us?d[3]:'Shown only because they affect this move.';
 pc.querySelector('button').onclick=()=>card(null);pc.classList.add('show')}
-$('lu').innerHTML=Object.keys(P).sort((a,b)=>P[a][1]-P[b][1]).map(id=>`<tr data-id="${id}" tabindex="0"><td><span class="nb">${P[id][1]}</span></td><td><b>${esc(P[id][0])}</b></td><td>${R[id][0]}</td><td>${R[id][1]}</td><td>${R[id][2].map(x=>`<span class="pl">${x}</span>`).join('')}</td><td><button class="lnk" data-l="${id}">Copy link</button></td></tr>`).join('');
-document.querySelectorAll('.lnk').forEach(b=>b.onclick=e=>{e.stopPropagation();const u=SHARE+'?me='+b.dataset.l;const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1600)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link',u));else prompt('Copy this link',u)});
+$('lu').innerHTML=Object.keys(P).sort((a,b)=>P[a][1]-P[b][1]).map(id=>`<tr data-id="${id}" tabindex="0"><td><span class="nb">${P[id][1]}</span></td><td><b>${R[id][0]}</b></td><td>${R[id][1]}</td><td>${R[id][2].map(x=>`<span class="pl">${x}</span>`).join('')}</td><td><button class="lnk" data-l="${id}">Copy link</button></td></tr>`).join('');
+document.querySelectorAll('.lnk').forEach(b=>b.onclick=e=>{e.stopPropagation();const u=SHARE+'?me='+CODE[b.dataset.l];const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1600)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link',u));else prompt('Copy this link',u)});
 document.querySelectorAll('#lu tr').forEach(r=>{r.onclick=()=>{card(r.dataset.id);$('pc').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}});
 $('ckeys').innerHTML=[['call','Call for the pass'],['callt','Ask for a through ball'],['through','Through ball'],['lthrough','Lofted through ball'],['cross','Cross or lob pass'],['shot','Shoot, header at goal'],['sprint','Sprint'],['jockey','Jockey'],['tackle','Standing tackle'],['rush','Keeper rush out']].map(([k,l])=>`<dt>${l}</dt><dd>${kb(k)}</dd>`).join('');
 $('menu').onclick=()=>{const o=document.querySelector('.top').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
@@ -826,7 +827,7 @@ const byHash=()=>SC.findIndex(s=>s.id===location.hash.slice(1));
 addEventListener('hashchange',()=>{const k=byHash();if(k>=0&&k!==si)load(k)});
 window.claude?.hot?.snapshot?.(()=>({s:si,i}));
 const start=d=>{let st={};try{st=JSON.parse(localStorage.getItem('pb-v1')||'{}')}catch(e){}
-if(st.o)opts={...opts,...st.o};if(st.c)setCamM(st.c);if(ME){svg.classList.add('focus');document.querySelector('#cams [data-c=me]').hidden=false;setCamM('me');document.querySelector('h1').textContent=P[ME][0]+' · '+P[ME][2];document.querySelector('.eyebrow').textContent='EA FC · Pro Clubs · Your playbook';document.title=P[ME][0]+' · Pro Clubs playbook';profile()}if(st.p==='xb')setPlat('xb');if(st.l===false)loop=false;$('loop').setAttribute('aria-pressed',loop);setOpts();setSpd(st.v||1);
+if(st.o)opts={...opts,...st.o};if(st.c)setCamM(st.c);if(ME){svg.classList.add('focus');document.querySelector('#cams [data-c=me]').hidden=false;setCamM('me');document.querySelector('h1').textContent=P[ME][2];document.querySelector('.eyebrow').textContent='EA FC · Pro Clubs · Your playbook';document.title=P[ME][2]+' · Pro Clubs playbook';profile()}if(st.p==='xb')setPlat('xb');if(st.l===false)loop=false;$('loop').setAttribute('aria-pressed',loop);setOpts();setSpd(st.v||1);
 let k=byHash();if(k<0&&d&&d.s!=null)k=d.s;if(k<0&&ME)k=SC.findIndex(x=>inv(x)==='You: on the ball');if(k<0)k=st.s??0;
 load(Math.max(0,Math.min(SC.length-1,k|0)),d&&d.i||0,!RM&&!(d&&d.i));requestAnimationFrame(tick)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

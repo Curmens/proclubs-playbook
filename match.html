@@ -103,7 +103,7 @@ let plat='ps';try{plat=(JSON.parse(localStorage.getItem('pb-v1')||'{}').p)||'ps'
 
 /* ---------- squads ---------- */
 const US=['mint','khay','woman','zaam','malik','eric','baron','curt','esc','kby','kata'];
-const NM={mint:'Mint',khay:'Khay',woman:'Woman_thieff',zaam:'Zaamani',malik:'Malik',eric:'erickuz9946',baron:'Baron',curt:'Curt',esc:'Escanor',kby:'Kby',kata:'Kata'};
+const NM={mint:'GK',khay:'LCB',woman:'CB',zaam:'RCB',malik:'LM',eric:'LDM',baron:'RDM',curt:'RM',esc:'CAM',kby:'LS',kata:'RS'};
 const NO={mint:1,zaam:2,malik:3,khay:4,woman:5,eric:6,curt:7,esc:8,kby:9,baron:10,kata:11};
 const POS={mint:'GK',khay:'LCB',woman:'CB',zaam:'RCB',malik:'LM',eric:'LDM',baron:'RDM',curt:'RM',esc:'CAM',kby:'LS',kata:'RS'};
 const AU={mint:[3,34],khay:[24,20],woman:[22,34],zaam:[24,48],malik:[45,8],eric:[40,27],baron:[40,41],curt:[45,60],esc:[58,34],kby:[70,28],kata:[70,40]};
@@ -132,7 +132,7 @@ function wall(ball,goal,ids,gap){
 
 /* ---------- the match ---------- */
 const M=[
-{id:'kickoff',dec:[[0.8,2.8,'SHORT','Their No.9 is alone against Erick and Baron: 2 v 1. Play through the middle.'],[4.0,6.5,'LONG','Their block slid to our left. Curt is free on the far side: switch it.','lob'],[6.6,8.0,'SHORT','Kata is running and their centre-back is flat: first-time ball in behind.','through']],min:0,dur:12.5,dir:1,title:'Kick-off: build, switch, wing-back rule',tag:[[0,'KICK-OFF']],
+{id:'kickoff',dec:[[0.8,2.8,'SHORT','Their No.9 is alone against LDM and RDM: 2 v 1. Play through the middle.'],[4.0,6.5,'LONG','Their block slid to our left. RM is free on the far side: switch it.','lob'],[6.6,8.0,'SHORT','RS is running and their centre-back is flat: first-time ball in behind.','through']],min:0,dur:12.5,dir:1,title:'Kick-off: build, switch, wing-back rule',tag:[[0,'KICK-OFF']],
  ball:[[0,52.5,34],[0.9,52.5,34],[1.8,'esc'],[2.1,'esc'],[2.9,'eric'],[3.2,'eric'],[4.1,'khay'],[4.4,'khay'],[6.5,'curt',9],[6.9,'curt'],[8.0,'kata'],[8.4,'kata'],[9.2,'esc'],[9.6,'esc'],[10.9,'malik',4],[12.5,'malik']],
  ov:{kata:[[0,52.6,35.8],[1.2,56,39],[4,66,44],[6.5,73,46],[8,77.5,45],[9.2,79,44],[12.5,86,42]],
   kby:[[0,51.4,31.4],[2,58,30],[5,68,30],[8,80,32],[10.5,88,30],[12.5,90,28]],
@@ -142,11 +142,11 @@ const M=[
   a9:[[0,56,27.2],[1.8,49.5,30.8],[3,46.5,29.5],[5,48,28.5]]},
  sh:[[0,-9,6],[3,-2,3],[8,7,5],[12.5,9,6]],
  cams:[[0,'wide'],[3.8,'broadcast'],[8.6,'spider']],
- cap:[[0,'Kick-off. Kata and Kby in the circle; Escanor drops in as the free pass.','pass'],[2.0,'Erick and Baron split either side of their No.9. The back three stay level.'],[4.2,'Khay switches it long (Long Ball Pass) to Curt on the right.','lob'],[6.7,"Curt, first time, into Kata's run.",'through'],[8.2,'Kata lays it back. Escanor is always the option.','pass'],[9.5,'Ball goes left: now Malik attacks, and Curt drops back to halfway.','lob']],
+ cap:[[0,'Kick-off. RS and LS in the circle; CAM drops in as the free pass.','pass'],[2.0,'LDM and RDM split either side of their No.9. The back three stay level.'],[4.2,'LCB switches it long (Long Ball Pass) to RM on the right.','lob'],[6.7,"RM, first time, into RS's run.",'through'],[8.2,'RS lays it back. CAM is always the option.','pass'],[9.5,'Ball goes left: now LM attacks, and RM drops back to halfway.','lob']],
  arr:[[4.2,6.6,'pass',[24.8,20],[62.8,60]],[4.5,8,'run',[66,44],[77.5,45]],[9.6,12.5,'drop',[62,59],[55,53]],[9.8,12.5,'run',[58,12],[79,13]]],
  L:['kata','kby','esc','curt','malik','khay']},
 
-{id:'press',dec:[[5.6,6.6,'SHORT','Just won it and Escanor is free, facing goal: quick and short.'],[6.7,7.8,'LONG','Their line is high and Kata is level with the last man: lofted through ball.','lthrough']],min:9,dur:12.5,dir:1,title:'High press, shot, rebound',tag:[[0,'PRESSURE'],[8.6,'REBOUND']],
+{id:'press',dec:[[5.6,6.6,'SHORT','Just won it and CAM is free, facing goal: quick and short.'],[6.7,7.8,'LONG','Their line is high and RS is level with the last man: lofted through ball.','lthrough']],min:9,dur:12.5,dir:1,title:'High press, shot, rebound',tag:[[0,'PRESSURE'],[8.6,'REBOUND']],
  ball:[[0,'a1'],[0.8,'a1'],[1.8,'a4'],[3.2,'a4'],[4.3,'a3'],[4.9,'malik'],[5.6,'malik'],[6.4,'esc'],[6.8,'esc'],[7.8,'kata',2.5],[8.15,'kata'],[8.6,104,36.6,0.9],[9.3,96.6,31.2,0],[9.55,'kby'],[10.0,105.6,32.8,0.5],[12.5,106.5,32.9,0]],
  ov:{a1:[[0,100,34],[0.8,100,34],[2,102,34],[7.8,102.6,35.4],[8.6,103.8,37.2],[10,103.6,36.4]],
   a4:[[0,90,22],[1.8,90,22],[3.2,89,21.5],[4.5,88.5,23]],
@@ -161,13 +161,13 @@ const M=[
   curt:[[0,58,56],[8,63,54]]},
  sh:[[0,10,8],[5,14,5]],
  cams:[[0,'tactical'],[4.7,'broadcast'],[7.2,'goalR'],[10.8,'broadcast']],
- cap:[[0,'Press trigger: their keeper plays into the centre-back.'],[1.9,'Kby curves his run to cut off the switch. Kata blocks the pass inside.','sprint'],[4.3,'Only the wide pass is left. Malik jumps the full-back.','tackle'],[5.6,'Won it. Play forward fast: Escanor is free.','pass'],[6.8,"Lofted through ball for Kata's run.",'lthrough'],[8.2,'Shot across the keeper: parried.','shot'],[8.9,'Rebound. Kby followed the shot in. Tap-in.','shot'],[10.2,"GOAL: Kby 9'. Every shot, a striker follows it in."]],
- ev:[[8.6,'save'],[10.0,'goal','us','Kby']],
+ cap:[[0,'Press trigger: their keeper plays into the centre-back.'],[1.9,'LS curves his run to cut off the switch. RS blocks the pass inside.','sprint'],[4.3,'Only the wide pass is left. LM jumps the full-back.','tackle'],[5.6,'Won it. Play forward fast: CAM is free.','pass'],[6.8,"Lofted through ball for RS's run.",'lthrough'],[8.2,'Shot across the keeper: parried.','shot'],[8.9,'Rebound. LS followed the shot in. Tap-in.','shot'],[10.2,"GOAL: LS 9'. Every shot, a striker follows it in."]],
+ ev:[[8.6,'save'],[10.0,'goal','us','LS']],
  arr:[[0.8,3.4,'press',[72,28],[80,25.5],[87.4,23.6]],[1.2,4,'press',[72,40],[81,43]],[3.6,4.9,'press',[72,10],[83.5,9.6]],[6.9,7.8,'pass',[80.7,29.5],[92.3,40.4]],[8.2,9.55,'run',[91,29.5],[95.8,31.2]]],
  L:['kby','kata','esc','malik'],
  rep:{from:6.6,to:10.6,sp:.5,cams:[[6.6,'spider'],[8.0,'goalR']]}},
 
-{id:'leading',dec:[[0,7.3,'SHORT','Leading, and only one man presses: keep it short across the back.'],[8.3,11.2,'LONG','Now three press high: go over them to Kby, who wins headers.','lob']],min:22,dur:13,dir:1,title:'Leading: keep the ball, keep the shape',tag:[[0,'LEADING 1-0']],
+{id:'leading',dec:[[0,7.3,'SHORT','Leading, and only one man presses: keep it short across the back.'],[8.3,11.2,'LONG','Now three press high: go over them to LS, who wins headers.','lob']],min:22,dur:13,dir:1,title:'Leading: keep the ball, keep the shape',tag:[[0,'LEADING 1-0']],
  ball:[[0,'woman'],[0.5,'woman'],[1.5,'zaam'],[1.9,'zaam'],[2.9,'baron'],[3.2,'baron'],[4.2,'eric'],[4.5,'eric'],[5.6,'khay'],[6.0,'khay'],[7.0,'woman'],[7.4,'woman'],[8.4,'mint'],[9.4,'mint'],[11.2,'kby',14,0,1.9],[12.6,'kata',1.5],[13,'kata']],
  ov:{a9:[[0,36,36],[1.5,31,42],[3,34,40],[5.6,29,26],[7.4,22,31],[8.6,13,31],[10,17,33]],
   a11:[[0,38,14],[5.6,31,17],[8,27,21]],a7:[[0,38,54],[2,31,51],[6,36,52]],
@@ -178,11 +178,11 @@ const M=[
   a4:[[9,78,32],[11.2,74.6,32]]},
  sh:[[0,10,-12],[8,8,-14],[10,12,-6]],
  cams:[[0,'wide'],[7.2,'goalL'],[10.0,'broadcast']],
- cap:[[0,'Leading 1-0: take the sting out. Move it across the back three, no risky passes.','pass'],[2.9,'Baron screens the middle. He never leaves it while we are ahead.'],[5.0,'Only one wing-back goes. Malik holds near halfway: five behind the ball.'],[7.4,'Pressed high? Mint is the extra man (Sweeper Keeper, Footwork).','pass'],[9.4,'Long to Kby: win the header and flick it on (Aerial, First Touch).','lob'],[11.4,'Ball in their half, shape intact. The clock runs.']],
+ cap:[[0,'Leading 1-0: take the sting out. Move it across the back three, no risky passes.','pass'],[2.9,'RDM screens the middle. He never leaves it while we are ahead.'],[5.0,'Only one wing-back goes. LM holds near halfway: five behind the ball.'],[7.4,'Pressed high? GK is the extra man (Sweeper Keeper, Footwork).','pass'],[9.4,'Long to LS: win the header and flick it on (Aerial, First Touch).','lob'],[11.4,'Ball in their half, shape intact. The clock runs.']],
  arr:[[3,7.6,'threat',[31,42],[29,26],[22,31]],[9.4,11.2,'pass',[6.3,33],[73.5,30.5]],[11.2,12.6,'pass',[74,30.5],[80.4,37]]],
  L:['mint','baron','malik','kby']},
 
-{id:'counter',dec:[[0,1.3,'BAD','Curt has two men around him. Recycle back to Baron and keep the shape.']],min:31,dur:13,dir:-1,title:'Lost in midfield: their counter',tag:[[0,'PRESSURE'],[7.7,'CONCEDED']],
+{id:'counter',dec:[[0,1.3,'BAD','RM has two men around him. Recycle back to RDM and keep the shape.']],min:31,dur:13,dir:-1,title:'Lost in midfield: their counter',tag:[[0,'PRESSURE'],[7.7,'CONCEDED']],
  ball:[[0,'eric'],[0.4,'eric'],[1.2,58.5,44.6],[1.5,'a8'],[2.0,'a8'],[3.0,'a7'],[5.4,'a7'],[6.6,'a9'],[6.9,'a9'],[7.7,-0.5,37.2,0.9],[9,-1.4,37.5,0]],
  ov:{a8:[[0,62,46],[1.2,59.4,44.8],[2,57,44.4],[4,52,42],[7,40,42]],
   a7:[[0,54,61],[3,48,59],[5.4,24,56],[7,21,54]],
@@ -199,7 +199,7 @@ const M=[
   esc:[[0,66,34],[2,60,40],[6,50,40]]},
  sh:[[0,6,-4],[2,-6,-14],[6,-14,-18]],
  cams:[[0,'broadcast'],[2.6,'spiderL'],[6.1,'goalL'],[8.6,'tactical']],
- cap:[[0,'Erick forces the pass into Curt; their No.8 reads it.'],[1.6,"Counter-press: Erick and Baron hunt it for 5 seconds. Can't win it? Take the foul.",'tackle'],[3.2,'Problem: both wing-backs were high. Their winger is one-on-one with Zaamani.','jockey'],[5.6,'Cut-back to the penalty spot. Woman_thieff is a step late.'],[7.8,"GOAL: OPP 31'. 1-1."],[8.8,'Fix: ball on the right means Malik holds near halfway. He is the fifth defender.']],
+ cap:[[0,'LDM forces the pass into RM; their No.8 reads it.'],[1.6,"Counter-press: LDM and RDM hunt it for 5 seconds. Can't win it? Take the foul.",'tackle'],[3.2,'Problem: both wing-backs were high. Their winger is one-on-one with RCB.','jockey'],[5.6,'Cut-back to the penalty spot. CB is a step late.'],[7.8,"GOAL: OPP 31'. 1-1."],[8.8,'Fix: ball on the right means LM holds near halfway. He is the fifth defender.']],
  ev:[[7.7,'goal','op','No.9']],
  arr:[[2.6,5.4,'threat',[47,59],[24,56]],[5.4,6.6,'pass',[23.2,56],[14.8,37.5]],[8.8,13,'drop',[70,10],[42,14]]],
  L:['eric','baron','zaam','woman','curt','malik'],
@@ -210,21 +210,21 @@ const M=[
  ov:{a11:[[0,32,14],[0.8,25,17],[1.6,17.6,22],[2.2,16.4,23.4]],khay:[[0,26,22.5],[0.8,22,22.5],[1.5,18.8,23.4],[1.8,17.6,24.4],[2.6,17,25]]},
  sh:[[0,-14,-18]],
  cams:[[0,'spiderL'],[1.3,'close']],
- cap:[[0,'Their winger cuts inside. Khay: show him wide and jockey. Do not slide.','jockey'],[1.8,'Slide tackle in the box. Penalty.']],
+ cap:[[0,'Their winger cuts inside. LCB: show him wide and jockey. Do not slide.','jockey'],[1.8,'Slide tackle in the box. Penalty.']],
  ev:[[1.7,'whistle']],
  L:['khay','a11']},
 
-{id:'penAgainst',min:40,dur:8.5,dir:-1,title:'Penalty against: Mint',tag:[[0,'PENALTY']],fixed:penSet(false),
+{id:'penAgainst',min:40,dur:8.5,dir:-1,title:'Penalty against: GK',tag:[[0,'PENALTY']],fixed:penSet(false),
  ball:[[0,11,34],[2.5,11,34],[2.95,0.3,37.4,0.9],[3.4,5.5,42,0.3,0.6],[4.3,'khay'],[4.6,'khay'],[6.4,40,60,0,13],[8.5,46,62,0]],
  ov:{a9:[[0,16.5,34.8],[1.4,16.4,34.8],[2.5,11.7,34.6],[3.4,10.5,34.4]],mint:[[0,0.6,34],[2.5,0.6,34],[2.95,0.8,36.9],[4,1.2,37.5]],khay:[[2.5,21.5,42],[4.3,7,42.6],[4.6,7.6,42.8],[6,10,44]]},
  cams:[[0,'penL'],[3.5,'goalL']],
- cap:[[0,'Penalty against. Mint stays big and moves late: commit only when the kicker plants his foot.'],[2.6,'Saved. Mint reads it.'],[3.3,'Rebound: first to the second ball. Khay clears high and wide.','clear']],
+ cap:[[0,'Penalty against. GK stays big and moves late: commit only when the kicker plants his foot.'],[2.6,'Saved. GK reads it.'],[3.3,'Rebound: first to the second ball. LCB clears high and wide.','clear']],
  ev:[[2.95,'save']],
  L:['mint','khay','a9'],
  rep:{from:2.2,to:3.9,sp:.4,cams:[[2.2,'close']]}},
 
 {id:'tiki',min:48,dur:11,dir:1,title:'Tiki-taka through a low block',tag:[[0,'TIKI-TAKA']],
- dec:[[0,5.6,'SHORT','Low block, no space behind: a lob just gets headed away. Pass and move.'],[5.6,7.9,'SHORT','Their midfielder steps out to Escanor: the one-two goes round him.']],
+ dec:[[0,5.6,'SHORT','Low block, no space behind: a lob just gets headed away. Pass and move.'],[5.6,7.9,'SHORT','Their midfielder steps out to CAM: the one-two goes round him.']],
  ball:[[0,'baron'],[0.4,'baron'],[1.2,'eric'],[1.5,'eric'],[2.3,'esc'],[2.6,'esc'],[3.4,'curt'],[3.7,'curt'],[4.5,'esc'],[4.8,'esc'],[5.6,'kata'],[5.9,'kata'],[6.7,'esc'],[7.0,'esc'],[7.9,'kata'],[8.6,'kata'],[9.2,'kby'],[9.6,103.8,31.6,0.6],[10.6,106,19,0,1.5]],
  ov:{baron:[[0,60,38],[3,62,38],[11,63,37]],eric:[[0,66,30],[1.2,70,29],[1.5,70.5,29],[4,72,31],[11,74,31]],
   esc:[[0,74,36],[2.3,78.5,35],[2.6,79,35],[3.5,81,40],[4.5,82.5,43],[4.8,83,43],[6.7,84.5,38],[7.0,85,37.5],[8,86,36],[11,88,35]],
@@ -236,7 +236,7 @@ const M=[
   a1:[[0,102,34],[9.2,102.5,34],[9.6,103.2,31.6],[11,103.2,31.6]]},
  sh:[[0,14,12]],
  cams:[[0,'broadcast'],[4.6,'spider'],[7.6,'goalR']],
- cap:[[0,'1-1. They sit in a low block: ten men behind the ball, no space in behind.'],[1.3,'So we go short: triangles round the box. Never pass into a man who is marked.','pass'],[3.4,'Curt pulls their full-back wide. Back inside to Escanor.','pass'],[5.6,'One-two: Escanor to Kata, straight back, Kata spins in behind.','pass'],[7.9,'In behind. Kata squares it for Kby.','pass'],[9.4,'Saved, out for a corner. Nine passes and a tap-in chance against ten men behind the ball.']],
+ cap:[[0,'1-1. They sit in a low block: ten men behind the ball, no space in behind.'],[1.3,'So we go short: triangles round the box. Never pass into a man who is marked.','pass'],[3.4,'RM pulls their full-back wide. Back inside to CAM.','pass'],[5.6,'One-two: CAM to RS, straight back, RS spins in behind.','pass'],[7.9,'In behind. RS squares it for LS.','pass'],[9.4,'Saved, out for a corner. Nine passes and a tap-in chance against ten men behind the ball.']],
  ev:[[9.6,'save']],
  arr:[[5.7,7.9,'run',[89.5,44],[96.5,41]],[8.6,9.2,'pass',[99.2,39],[100.3,33.5]]],
  L:['esc','kata','curt','kby','eric']},
@@ -248,7 +248,7 @@ const M=[
  ball:[[0,25,41],[2.0,25,41],[3.1,-0.3,37.0,2.05,2.4,-1.2],[4.2,-1.6,36.6,0]],
  ov:{a10:[[0,27.2,42.6],[1.2,27.0,42.4],[2.0,25.7,41.5],[2.6,24.4,40.6]],a7:[[0,27.5,39],[1.2,27.3,38.8],[1.6,25.9,40.0],[2.2,24.4,38.6]],mint:[[0,1.0,33.0],[2.0,1.0,33.0],[3.0,0.9,35.6]]},
  cams:[[0,'fk'],[2.6,'goalL']],
- cap:[[0,'Free kick against, 25 metres out. Four in the wall; Mint covers the other side.'],[1.4,'Watch the dummy runner. The wall holds its line.'],[2.2,'Curled over the wall, into the near post.'],[3.3,"GOAL: OPP 55'. 1-2. Fix: the wall jumps on the strike, Mint takes one step towards the wall side."]],
+ cap:[[0,'Free kick against, 25 metres out. Four in the wall; GK covers the other side.'],[1.4,'Watch the dummy runner. The wall holds its line.'],[2.2,'Curled over the wall, into the near post.'],[3.3,"GOAL: OPP 55'. 1-2. Fix: the wall jumps on the strike, GK takes one step towards the wall side."]],
  ev:[[3.1,'goal','op','No.10']],
  L:['mint','a10'],
  rep:{from:1.8,to:3.6,sp:.45,cams:[[1.8,'goalL']]}},
@@ -263,7 +263,7 @@ const M=[
   a2:[[0,86,56],[6.4,88.5,53.5],[9,90,52]]},
  sh:[[0,14,6]],
  cams:[[0,'wide'],[3.1,'spider'],[7.4,'close']],
- cap:[[0,'Trailing 1-2: change the risk. Both wing-backs go, and Erick joins the attack.'],[2.6,'Rest defence: Baron plus the back three. Never fewer than four behind the ball.'],[4.6,'Overload the right: Curt, Escanor and Kata make a triangle.','pass'],[7.4,'Escanor drives at the box and draws the foul.','skill'],[8.9,'Free kick, in a crossing position.']],
+ cap:[[0,'Trailing 1-2: change the risk. Both wing-backs go, and LDM joins the attack.'],[2.6,'Rest defence: RDM plus the back three. Never fewer than four behind the ball.'],[4.6,'Overload the right: RM, CAM and RS make a triangle.','pass'],[7.4,'CAM drives at the box and draws the foul.','skill'],[8.9,'Free kick, in a crossing position.']],
  ev:[[8.8,'whistle']],
  arr:[[0,8,'run',[72,9],[88,12]],[0,8,'run',[50,30],[74,36]],[5,8.7,'run',[76,44],[80.5,46.5],[86.4,48.4]]],
  L:['baron','malik','eric','esc','curt']},
@@ -278,8 +278,8 @@ const M=[
   a4:[[0,93.5,28.8],[1.5,94,29],[2.65,97.4,29.6]],a5:[[0,94,38.4],[2.65,99.4,37.0],[3.6,98.8,37.6],[5,98,38.5]],a2:[[0,93,34.2],[2.65,97.6,35.2]],
   a1:[[0,103.4,35.2],[2.65,103.2,34.4],[3.05,103.6,33.4]]},
  cams:[[0,'fk'],[1.9,'goalR']],
- cap:[[0,'Wide free kick. Zaamani attacks the far post, Kata the near post, Kby arrives late in the middle.'],[1.4,'Curt whips it (Whipped Pass) into the gap between keeper and defenders.','cross'],[2.6,'Power Header: Kby.','shot'],[3.2,"GOAL: Kby 67'. 2-2. Escanor stays on the edge for any rebound."]],
- ev:[[3.05,'goal','us','Kby']],
+ cap:[[0,'Wide free kick. RCB attacks the far post, RS the near post, LS arrives late in the middle.'],[1.4,'RM whips it (Whipped Pass) into the gap between keeper and defenders.','cross'],[2.6,'Power Header: LS.','shot'],[3.2,"GOAL: LS 67'. 2-2. CAM stays on the edge for any rebound."]],
+ ev:[[3.05,'goal','us','LS']],
  L:['curt','kby','kata','zaam','esc'],
  rep:{from:1.3,to:3.4,sp:.45,cams:[[1.3,'close']]}},
 
@@ -291,26 +291,26 @@ const M=[
   kby:[[0,76,30],[3.5,88,32]],esc:[[0,70,36],[3.5,82,38]]},
  sh:[[0,12,10]],
  cams:[[0,'tactical'],[2.0,'spider'],[3.0,'close']],
- cap:[[0,"84', 2-2. One last press: their centre-back has it on his weaker side. Kata goes.",'sprint'],[2.1,'Heavy touch, stolen. Straight at goal (Rapid, Quick Step).'],[3.6,'Brought down. Penalty.']],
+ cap:[[0,"84', 2-2. One last press: their centre-back has it on his weaker side. RS goes.",'sprint'],[2.1,'Heavy touch, stolen. Straight at goal (Rapid, Quick Step).'],[3.6,'Brought down. Penalty.']],
  ev:[[3.6,'whistle']],
  L:['kata','a5','a4']},
 
-{id:'penFor',min:85,dur:7.5,dir:1,title:'Penalty: Kata',tag:[[0,'PENALTY']],fixed:penSet(true),
+{id:'penFor',min:85,dur:7.5,dir:1,title:'Penalty: RS',tag:[[0,'PENALTY']],fixed:penSet(true),
  ball:[[0,94,34],[2.5,94,34],[2.95,105.6,31.2,0.35],[3.6,106.6,31,0]],
  ov:{kata:[[0,88.6,34.8],[1.4,88.7,34.8],[2.5,93.3,34.6],[3.4,95,34.4],[7.5,99,60]],a1:[[0,104.5,34],[2.5,104.5,34],[2.95,104.3,37.0]]},
  cams:[[0,'penR'],[2.8,'goalR']],
- cap:[[0,'Penalty. Kata: pick the corner early, hit it low and hard.','shot'],[3.1,"GOAL: Kata 85'. 3-2."]],
- ev:[[2.95,'goal','us','Kata (pen)']],
+ cap:[[0,'Penalty. RS: pick the corner early, hit it low and hard.','shot'],[3.1,"GOAL: RS 85'. 3-2."]],
+ ev:[[2.95,'goal','us','RS (pen)']],
  L:['kata'],
  rep:{from:2.1,to:3.4,sp:.4,cams:[[2.1,'goalR']]}},
 
-{id:'closeOut',dec:[[3.6,5.2,'SHORT','Escanor is free after the clearance: simple pass to Kata, then keep it in the corner.']],min:92,dur:8.5,dir:-1,title:'Defend the lead: the last corner',tag:[[0,'LEADING 3-2']],
+{id:'closeOut',dec:[[3.6,5.2,'SHORT','CAM is free after the clearance: simple pass to RS, then keep it in the corner.']],min:92,dur:8.5,dir:-1,title:'Defend the lead: the last corner',tag:[[0,'LEADING 3-2']],
  fixed:{mint:[1.2,33.5],woman:[5.2,30.5],zaam:[5.4,35.6],kby:[5.2,40.4],khay:[9.5,32],eric:[10.5,38],baron:[2.6,39.6],malik:[11,26.8],curt:[12,43.5],esc:[18,35],kata:[34,30],
   a7:[1.6,68.4],a4:[9,29.8],a5:[8.5,36.6],a9:[7.8,42.6],a8:[13.8,29.6],a6:[16,40.6],a10:[17,30],a2:[9,58],a3:[32,40],a11:[24,50],a1:[70,34]},
  ball:[[0,0.9,67.4],[1.5,0.9,67.4],[2.7,5.6,34.8,2.2,4.5],[3.7,'esc',3],[4.0,'esc'],[5.0,'kata',1.5],[8.5,'kata']],
  ov:{zaam:[[0,5.4,35.6],[2.7,5.0,35.0]],a5:[[0,8.5,36.6],[2.7,7.0,36.4]],esc:[[0,18,35],[3.7,19.5,38],[4,19.8,38]],kata:[[0,34,30],[5,38,28],[8.5,44,24]],a7:[[0,1.6,68.4],[1.2,1.8,68.4],[1.5,1.0,67.9]],a6:[[0,16,40.6],[3.7,18,42]]},
  cams:[[0,'goalL'],[3.4,'broadcast']],
- cap:[[0,"90+2', 3-2. Last corner against: zonal six-yard line, Kata stays up as the outlet."],[1.6,'Zaamani attacks the ball (Aerial). Clear it high and wide.','clear'],[3.6,'Escanor collects and finds Kata. Keep it in the corner, run the clock.','pass'],[7.5,'Full time.']],
+ cap:[[0,"90+2', 3-2. Last corner against: zonal six-yard line, RS stays up as the outlet."],[1.6,'RCB attacks the ball (Aerial). Clear it high and wide.','clear'],[3.6,'CAM collects and finds RS. Keep it in the corner, run the clock.','pass'],[7.5,'Full time.']],
  ev:[[7.5,'whistle']],
  L:['zaam','esc','kata','mint']}
 ];
@@ -393,14 +393,14 @@ function scoreAt(m,t){const s=m.sc0.slice();(m.ev||[]).forEach(e=>{if(e[1]==='go
 const MB={};M.forEach(m=>MB[m.id]=m);
 const keyFill=s=>s.replace(/\{(\w+)\}/g,(_,k)=>KEY[k]?KEY[k][plat==='xb'?1:0]:k);
 MB.counter.after=[{k:'board',m:'counter',title:"How we stop the 31' goal",view:[0,80,0,68],steps:[
- {t:0.4,dur:7.5,head:'Before we lose the ball',text:'The ball is on the right, but Malik and Curt are both high. Only three defenders are behind the ball, and Erick forces a pass into a marked man.',marks:[['malik','Too high'],['eric','Forced pass']],ghost:{malik:[50,14]},arr:[['bad',[56.8,30],[58.5,44.6]]],rule:'Ball on the right: Malik holds near halfway. That is our fifth defender.'},
- {t:3.0,dur:7.5,head:'Their winger breaks',text:'Zaamani is one-on-one with no cover. With Malik back, the line slides across: Khay and Woman_thieff move right, and Baron drops in behind Zaamani.',marks:[['zaam','1 v 1, no cover']],ghost:{malik:[40,18],khay:[33,29],woman:[31,38],baron:[38,47]},arr:[['op',[48,59],[24,56]]],rule:'Show the winger outside. The next man covers inside.'},
- {t:6.4,dur:7.5,head:'The cut-back',view:[0,46,12,68],text:'Their No.9 arrives at the penalty spot unmarked. Woman_thieff guards the near-post zone and Baron tracks the runner into the box, so the cut-back has no one to find.',marks:[['woman','Late'],['a9','Free']],ghost:{woman:[11.5,34.5],baron:[13.6,39.6]},arr:[['op',[22.4,55.4],[15.2,37.6]]],rule:'Every runner into our box gets a man. Block the cut-back lane.'}]}];
+ {t:0.4,dur:7.5,head:'Before we lose the ball',text:'The ball is on the right, but LM and RM are both high. Only three defenders are behind the ball, and LDM forces a pass into a marked man.',marks:[['malik','Too high'],['eric','Forced pass']],ghost:{malik:[50,14]},arr:[['bad',[56.8,30],[58.5,44.6]]],rule:'Ball on the right: LM holds near halfway. That is our fifth defender.'},
+ {t:3.0,dur:7.5,head:'Their winger breaks',text:'RCB is one-on-one with no cover. With LM back, the line slides across: LCB and CB move right, and RDM drops in behind RCB.',marks:[['zaam','1 v 1, no cover']],ghost:{malik:[40,18],khay:[33,29],woman:[31,38],baron:[38,47]},arr:[['op',[48,59],[24,56]]],rule:'Show the winger outside. The next man covers inside.'},
+ {t:6.4,dur:7.5,head:'The cut-back',view:[0,46,12,68],text:'Their No.9 arrives at the penalty spot unmarked. CB guards the near-post zone and RDM tracks the runner into the box, so the cut-back has no one to find.',marks:[['woman','Late'],['a9','Free']],ghost:{woman:[11.5,34.5],baron:[13.6,39.6]},arr:[['op',[22.4,55.4],[15.2,37.6]]],rule:'Every runner into our box gets a man. Block the cut-back lane.'}]}];
 MB.penAgainst.after=[{k:'board',m:'foul',title:"The 39' penalty: jockey, don't slide",view:[0,46,0,52],steps:[
- {t:1.4,dur:8,head:'Winger cuts inside',text:'Khay dives in and their winger is already past him. Jockey instead: hold {jockey}, stay goal-side and show him to the byline. Woman_thieff steps across to cover inside.',marks:[['khay','Dives in']],ghost:{khay:[15.6,26],woman:[14.5,31.5]},arr:[['op',[32,14],[18.6,21.4]]],rule:'In our box: jockey and block. Never slide.'}]}];
+ {t:1.4,dur:8,head:'Winger cuts inside',text:'LCB dives in and their winger is already past him. Jockey instead: hold {jockey}, stay goal-side and show him to the byline. CB steps across to cover inside.',marks:[['khay','Dives in']],ghost:{khay:[15.6,26],woman:[14.5,31.5]},arr:[['op',[32,14],[18.6,21.4]]],rule:'In our box: jockey and block. Never slide.'}]}];
 MB.tiki.after=[{k:'rules'}];
 MB.fkAgainst.after=[{k:'board',m:'fkAgainst',title:"How we stop the 55' free kick",view:[0,40,14,60],steps:[
- {t:1.9,dur:8,head:'Wall and keeper',text:'The ball goes over the wall into the near post. The wall covers that side, so Mint should start nearer the middle: he cheated a step too far across. The wall also has to jump on the strike.',marks:[['mint','Too far across'],['kby','Jump on the strike']],ghost:{mint:[1,35.2]},arr:[['op',[25,41],[-0.3,37]]],rule:'Wall covers the near post. Keeper starts only one step off centre.'}]}];
+ {t:1.9,dur:8,head:'Wall and keeper',text:'The ball goes over the wall into the near post. The wall covers that side, so GK should start nearer the middle: he cheated a step too far across. The wall also has to jump on the strike.',marks:[['mint','Too far across'],['kby','Jump on the strike']],ghost:{mint:[1,35.2]},arr:[['op',[25,41],[-0.3,37]]],rule:'Wall covers the near post. Keeper starts only one step off centre.'}]}];
 const SEG=[];let TOTAL=0;
 function addSeg(s){s.t0=TOTAL;TOTAL+=s.dur;SEG.push(s)}
 addSeg({k:'intro',dur:5});
@@ -655,7 +655,7 @@ function intro(lt){
   txt('High press 3-4-1-2  ·  kick-off to full time',120,450,FNT(600,32),'#d5d9df');
   txt('Watch for: when we pass short and when we go long, the far wing-back rule, every shot followed in.',120,500,FNT(500,26),'#9199a3');
   const ord=['mint','khay','woman','zaam','malik','eric','baron','curt','esc','kby','kata'];
-  ord.forEach((id,i)=>{const col=i<6?0:1,row=i<6?i:i-6,x=120+col*420,y=600+row*52;rr(x,y-20,46,40,5,id==='mint'?COL.usG:COL.us);txt(NO[id],x+23,y+1,FNT(800,20),id==='mint'?'#111':'#fff','center');txt(NM[id],x+62,y+1,FNT(700,24),'#eceef1');txt(POS[id],x+340,y+1,FNT(600,20),'#9199a3','right')});
+  ord.forEach((id,i)=>{const col=i<6?0:1,row=i<6?i:i-6,x=120+col*420,y=600+row*52;rr(x,y-20,46,40,5,id==='mint'?COL.usG:COL.us);txt(NO[id],x+23,y+1,FNT(800,20),id==='mint'?'#111':'#fff','center');txt(NM[id],x+62,y+1,FNT(700,24),'#eceef1');0});
   X.globalAlpha=1;
 }
 function fulltime(lt){
@@ -663,7 +663,7 @@ function fulltime(lt){
   txt('FULL TIME',120,220,FNT(800,26),'#9199a3');
   rr(120,260,92,92,8,COL.us);txt('PC',166,308,FNT(800,34),'#fff','center');
   txt('PC  3 – 2  OPP',240,308,FNT(800,76),'#fff');
-  txt("PC:  Kby 9', 67'   ·   Kata 85' (pen)",120,410,FNT(600,28),'#d5d9df');
+  txt("PC:  LS 9', 67'   ·   RS 85' (pen)",120,410,FNT(600,28),'#d5d9df');
   txt("OPP:  31', 55' (free kick)",120,456,FNT(600,28),'#9199a3');
   txt('WHAT DECIDED IT',120,560,FNT(800,22),'#9199a3');
   ['Short when they sit deep; long when their line is high or three of them press.','The far wing-back holds when the ball is on the other side: the 31\' goal came when both went.','Follow every shot in: the 9\' rebound goal.','Jockey in the box, never slide: the 39\' penalty.'].forEach((s,i)=>{X.fillStyle=COL.us;X.fillRect(120,602+i*62,6,40);txt(s,146,622+i*62,FNT(600,28),'#eceef1')});
@@ -738,7 +738,7 @@ function drawRules(lt){
   X.fillStyle='#0e1013';X.fillRect(0,0,W,H);const pi=plat==='xb'?1:0;
   txt('SHORT OR LONG?',60,86,FNT(800,44),'#fff');txt('How we pick the pass',60,132,FNT(500,26),'#9199a3');
   const PN=[{x:60,col:'#2aa6b8',head:'SHORT  ·  TIKI-TAKA',keys:`${KEY.pass[pi]} pass     ${KEY.through[pi]} through ball`,items:['They sit deep: there is no space behind their line.','We have a free man near the ball (2 v 1).','We are leading: keep the ball and make them chase.','Their midfielder steps out: play the one-two round him.']},
-            {x:990,col:'#e2b33c',head:'LONG  ·  LOB',keys:`${KEY.lob[pi]} lob     ${KEY.lthrough[pi]} lofted through`,items:['Their line is high and Kata is level with the last man.','Three or more press us in our half: go over the press.','The far wing-back is free on his own: switch it.','Kby against a smaller centre-back: aim for his head.']}];
+            {x:990,col:'#e2b33c',head:'LONG  ·  LOB',keys:`${KEY.lob[pi]} lob     ${KEY.lthrough[pi]} lofted through`,items:['Their line is high and RS is level with the last man.','Three or more press us in our half: go over the press.','The far wing-back is free on his own: switch it.','LS against a smaller centre-back: aim for his head.']}];
   PN.forEach((p,k)=>{const w=870;rr(p.x,170,w,770,8,'#15181c');X.fillStyle=p.col;X.fillRect(p.x,170,w,6);
     txt(p.head,p.x+30,218,FNT(800,32),p.col);txt(p.keys,p.x+w-30,218,FNT(700,22),'#d5d9df','right');
     mini(p.x+30,256,390,660,k,lt);
