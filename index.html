@@ -160,7 +160,9 @@ table.lu{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
 }
 #film{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;margin-left:auto;margin-right:14px;border:1px solid var(--bd);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;align-self:center}#film:hover{border-color:var(--bd2)}#film svg{width:14px;height:14px;fill:currentColor}
 @media(max-width:680px){#film{width:40px;height:40px;padding:0;justify-content:center;margin-right:4px}#film span{display:none}}
-#cv3{width:100%;aspect-ratio:113/74;display:none;background:#0c0e11;touch-action:pan-y}
+#cv3{width:100%;aspect-ratio:113/74;display:none;background:#0c0e11;touch-action:none;cursor:grab}#cv3.grab{cursor:grabbing}
+#v3hint{position:absolute;right:10px;bottom:10px;display:none;font:500 11px Inter,system-ui,sans-serif;color:#c4c9cf;background:rgba(17,19,21,.85);border-radius:4px;padding:5px 8px;pointer-events:none}.pw.v3 #v3hint{display:block}.pw.v3 #v3hint.used{display:none}
+@media(max-width:680px){#v3hint{left:8px;right:auto;bottom:52px}}
 .pw.v3 #cv3{display:block}.pw.v3 #pitch{display:none}
 .hud .vw{pointer-events:auto;display:flex;gap:6px;align-items:flex-start}
 .vseg{display:flex;border:1px solid rgba(255,255,255,.14);border-radius:5px;overflow:hidden;background:#111315}
@@ -259,9 +261,9 @@ body.fsb{overflow:hidden}.panel.fsm>*{flex-shrink:0}.pw.drawing,#pitch.moving{us
 <g><ellipse id="bsh" rx=".8" ry=".45" fill="#000" opacity=".4"/><circle id="ball" r=".72" fill="#fff" stroke="#0b0b0b" stroke-width=".16"/></g>
 </g>
 </svg>
-<canvas id="cv3" aria-label="3D view of the move"></canvas><canvas id="ink" aria-hidden="true"></canvas>
+<canvas id="cv3" aria-label="3D view of the move"></canvas><canvas id="ink" aria-hidden="true"></canvas><span id="v3hint"></span>
 <div class="hud"><span id="hz"></span><div class="vw"><div class="vseg" id="view" role="group" aria-label="View"><button data-v="2d" aria-pressed="true">Board</button><button data-v="3d" aria-pressed="false">3D</button></div></div></div>
-<div class="vseg" id="cams" role="group" aria-label="Camera"><button data-c="me" hidden>Me</button><button data-c="auto" aria-pressed="true">Auto</button><button data-c="tv">TV</button><button data-c="high">High</button><button data-c="behind">Behind</button><button data-c="goal">Goal</button></div>
+<div class="vseg" id="cams" role="group" aria-label="Camera"><button data-c="me" hidden>Me</button><button data-c="free">Free</button><button data-c="auto" aria-pressed="true">Auto</button><button data-c="tv">TV</button><button data-c="high">High</button><button data-c="behind">Behind</button><button data-c="goal">Goal</button></div>
 </div>
 <div class="tr">
 <div class="btns">
@@ -877,7 +879,8 @@ function steps3(k,al){const a=kf[k],b=kf[k+1],st=S.steps[k];if(!st)return;
 function label3(id,hd,small){if(!hd||hd[0]<-50||hd[0]>W+50||hd[1]<-20||hd[1]>H)return;const s=onm(id),fz=(small?12:14)*DPR,f=`700 ${fz}px Inter,system-ui,sans-serif`;X.font=f;
  const w=X.measureText(s).width+16*DPR,hh=fz*1.6,x=hd[0]-w/2,y=hd[1]-hh-14*DPR;X.fillStyle='rgba(12,14,17,.86)';X.beginPath();X.roundRect?X.roundRect(x,y,w,hh,3*DPR):X.rect(x,y,w,hh);X.fill();
  X.fillStyle=id in P?C3.us:C3.op;X.fillRect(x,y,3*DPR,hh);X.fillStyle='#fff';X.textAlign='left';X.textBaseline='middle';X.fillText(s,x+9*DPR,y+hh/2+.5)}
-function camT(F,portrait){const fx=F[0],fy=F[1],box=fx>78?1:fx<27?-1:0;
+function camT(F,portrait){if(CAM==='free'&&FR){const c=Math.cos(FR.pit)*FR.dist;return{p:[FR.gx+Math.cos(FR.yaw)*c,68-(FR.gY+Math.sin(FR.yaw)*c),Math.sin(FR.pit)*FR.dist],g:[FR.gx,68-FR.gY,0],f:FR.f}}
+ const fx=F[0],fy=F[1],box=fx>78?1:fx<27?-1:0;
  const m=CAM==='auto'?(portrait?'behind':'tv'):CAM;
  if(m==='me')return portrait?{p:[fx-14,fy+12,18],g:[fx+4,fy,0],f:52}:{p:[fx-6,fy+27,12],g:[fx+2,fy,.6],f:40};
  if(m==='tv'){const x=cl(fx,22,83);if(CAM==='auto'&&box)return{p:[cl(fx-box*5,18,87),95,17],g:[x,34+(fy-34)*.8,0],f:33};return{p:[x,100,20],g:[x,35+(fy-34)*.3,0],f:33}}
@@ -888,7 +891,7 @@ function size3(){const r=pw.getBoundingClientRect();DPR=Math.min(2,devicePixelRa
 function draw3(now){const dt=Math.min(.1,(now-last3)/1000);last3=now;if(!V3||!SNAP)return;size3();
  const{pos,bp,h,own,vel,tm,w,cur}=SNAP,dir=own&&!(own in P)?-1:1,B=b3(bp,w,dir),ball=[B[0],B[1],h];
  const portrait=H>W,F=CAM==='me'&&ME&&pos[ME]?[lp(pos[ME][0],B[0],.3),lp(pos[ME][1],B[1],.3)]:[B[0],B[1]];if(!FOCS||dirty3)FOCS=F.slice();else{const k=1-Math.exp(-dt*3.2);FOCS[0]+=(F[0]-FOCS[0])*k;FOCS[1]+=(F[1]-FOCS[1])*k}
- const tgt=camT(FOCS,portrait);if(!camS||dirty3)camS={p:tgt.p.slice(),g:tgt.g.slice(),f:tgt.f};else{const k=1-Math.exp(-dt*2.4);camS={p:lp3(camS.p,tgt.p,k),g:lp3(camS.g,tgt.g,k),f:lp(camS.f,tgt.f,k)}}dirty3=false;
+ if(CAM==='free'&&!FR&&camS)initFree();const tgt=camT(FOCS,portrait);if(CAM==='free'&&FR)camS=tgt;else if(!camS||dirty3)camS={p:tgt.p.slice(),g:tgt.g.slice(),f:tgt.f};else{const k=1-Math.exp(-dt*2.4);camS={p:lp3(camS.p,tgt.p,k),g:lp3(camS.g,tgt.g,k),f:lp(camS.f,tgt.f,k)}}dirty3=false;
  setCam(camS);world();
  if(opts.zone){poly([[99.5,24.84,.03],[105,24.84,.03],[105,43.16,.03],[99.5,43.16,.03]],'rgba(255,255,255,.08)');pline([[99.5,24.84,.04],[105,24.84,.04],[105,43.16,.04],[99.5,43.16,.04]],'rgba(255,255,255,.5)',.08,true,[10,7])}
  if(cur>=0)steps3(cur,.9);
@@ -901,9 +904,31 @@ function draw3(now){const dt=Math.min(.1,(now-last3)/1000);last3=now;if(!V3||!SN
  E.sort((a,c)=>c.d-a.d).forEach(e=>e.f());
  ER.forEach((e,n)=>{const hd=ghd[n];if(!hd)return;const s2='✕ '+onm(e[1]),fz=13*DPR;X.font=`700 ${fz}px Inter,system-ui,sans-serif`;const w2=X.measureText(s2).width+14*DPR,hh=fz*1.6,x=hd[0]-w2/2,y=hd[1]-hh-12*DPR;X.fillStyle='rgba(60,10,14,.92)';X.fillRect(x,y,w2,hh);X.fillStyle='#ff6b73';X.textAlign='left';X.textBaseline='middle';X.fillText(s2,x+7*DPR,y+hh/2+.5)});
  if(opts.lab){const st=S.steps[cur],mv=new Set(Object.keys((st&&st.m)||{}).filter(id=>id in P));if(car)mv.add(car);if(sel)mv.add(sel);if(ME)mv.add(ME);mv.forEach(id=>label3(id,heads[id],id!==car))}}
+
+/* ===== free camera: drag to pan, right-drag / two fingers to rotate, wheel / pinch to zoom ===== */
+let FR=null;
+function initFree(){const c=camS||{p:[52.5,100,20],g:[52.5,34,0],f:40},gx=c.g[0],gY=68-c.g[1],dx=c.p[0]-gx,dY=(68-c.p[1])-gY,dz=c.p[2]-(c.g[2]||0),d=Math.max(8,Math.hypot(dx,dY,dz));
+ FR={gx,gY,yaw:Math.atan2(dY,dx),pit:Math.asin(Math.max(.14,Math.min(.99,dz/d))),dist:d,f:Math.max(30,Math.min(60,c.f))}}
+const frClamp=()=>{FR.gx=Math.max(-10,Math.min(115,FR.gx));FR.gY=Math.max(-10,Math.min(78,FR.gY));FR.pit=Math.max(.14,Math.min(1.45,FR.pit));FR.dist=Math.max(6,Math.min(150,FR.dist))};
+function frPan(dx,dy){const r=cv3.getBoundingClientRect(),k=FR.dist*Math.tan(FR.f*Math.PI/360)*2/Math.max(200,Math.min(r.height,r.width*.75)),sy=Math.sin(FR.yaw),cy=Math.cos(FR.yaw),kz=k/Math.max(.35,Math.sin(FR.pit));
+ FR.gx+=sy*dx*k-cy*dy*kz;FR.gY+=-cy*dx*k-sy*dy*kz;frClamp()}
+const frRot=(dx,dy)=>{FR.yaw-=dx*.006;FR.pit+=dy*.004;frClamp()},frZoom=f=>{FR.dist*=f;frClamp()};
+const PTR=new Map();let pinch=null;
+function goFree(){if(CAM!=='free')setCamM('free');if(!FR)initFree()}
+cv3.addEventListener('contextmenu',e=>e.preventDefault());
+cv3.addEventListener('pointerdown',e=>{if(!V3)return;e.preventDefault();try{cv3.setPointerCapture(e.pointerId)}catch(_){}$('v3hint').classList.add('used');goFree();PTR.set(e.pointerId,{x:e.clientX,y:e.clientY,rot:e.button===2||e.shiftKey||e.ctrlKey});cv3.classList.add('grab');pinch=null});
+cv3.addEventListener('pointermove',e=>{const a=PTR.get(e.pointerId);if(!a||!FR)return;const dx=e.clientX-a.x,dy=e.clientY-a.y;
+ if(PTR.size===1){if(a.rot)frRot(dx,dy);else frPan(dx,dy)}
+ else if(PTR.size===2){const [p1,p2]=[...PTR.values()],o=p1===a?p2:p1,nx=e.clientX,ny=e.clientY,d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(nx-o.x,ny-o.y),a0=Math.atan2(a.y-o.y,a.x-o.x),a1=Math.atan2(ny-o.y,nx-o.x);
+  if(d0>10&&d1>10)frZoom(d0/d1);let da=a1-a0;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;FR.yaw-=da;frPan(dx/2,dy/2);frClamp()}
+ a.x=e.clientX;a.y=e.clientY});
+const ptrUp=e=>{PTR.delete(e.pointerId);if(!PTR.size)cv3.classList.remove('grab')};cv3.addEventListener('pointerup',ptrUp);cv3.addEventListener('pointercancel',ptrUp);
+cv3.addEventListener('wheel',e=>{if(!V3)return;e.preventDefault();goFree();frZoom(Math.exp(Math.max(-1,Math.min(1,e.deltaY*.0015))))},{passive:false});
+cv3.addEventListener('dblclick',()=>setCamM('auto'));
+$('v3hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag to pan · pinch to zoom · twist to rotate':'Drag to pan · right-drag to rotate · scroll to zoom · double-click to reset';
 function loop3(now){draw3(now);requestAnimationFrame(loop3)}requestAnimationFrame(t=>{last3=t;loop3(t)});
 function setView(v){if(typeof STR!=='undefined'&&STR.length){STR=[];redrawInk()}V3=v==='3d';pw.classList.toggle('v3',V3);document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));dirty3=true}
-function setCamM(c){if(c==='me'&&!ME)c='auto';CAM=c;document.querySelectorAll('#cams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
+function setCamM(c){if(c==='me'&&!ME)c='auto';if(c==='free'&&CAM!=='free')initFree();CAM=c;document.querySelectorAll('#cams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
 function stat(){place(kf[i].pos,kf[i].bp,0,kf[i].own,{},T0[i],kf[i].own?1:0,i-1);arrows(i,false);scrub();trk(kf[i].own,kf[i].bp,false,i>=S.steps.length,i>FB,T0[i])}
 function frame(){const a=kf[j],b=kf[j+1],st=S.steps[j],e=ease(t),pos={};for(const id in a.pos)pos[id]=lerp(a.pos[id],b.pos[id],e);
 let bp,h=0,own=null,w=a.own?1:0;const de=(t<.5?12*t*t:3*(2-2*t)**2)/st.d,vel={};for(const id in a.pos)vel[id]=[(b.pos[id][0]-a.pos[id][0])*de,(b.pos[id][1]-a.pos[id][1])*de];
@@ -923,7 +948,7 @@ $('pn').innerHTML=cur<0?'0<small>Set-up</small>':`${cur+1}<small>of ${n}</small>
 const c=cur<0?S.sum:S.steps[cur].t;if(c!==lastCap){lastCap=c;const e=$('cap');e.textContent=c;e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}
 document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===si));document.querySelectorAll('#grp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G(S)))}
 const meta=s=>{let passes=0,own=s.ball;const ids=new Set([s.ball]);s.steps.forEach(x=>{if(x.b&&typeof x.b.to==='string'){if(own in P&&x.b.to in P)passes++;own=x.b.to;ids.add(own)}});const us=[...ids].filter(i=>i in P).length,time=s.steps.reduce((a,x)=>a+x.d,0);const mv=new Set();s.steps.forEach(x=>{for(const id in x.m||{})if(id in P)mv.add(id)});return{passes,us,time,n:s.steps.length,scorer:s.steps.at(-1).b?.k==='shot'?P[s.steps.at(-2).b?.to]?.[0]:'—',moved:mv.size}};
-const save=()=>{try{localStorage.setItem('pb-v1',JSON.stringify({s:si,o:opts,v:spd,l:loop,p:plat,c:CAM}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('pb-v1',JSON.stringify({s:si,o:opts,v:spd,l:loop,p:plat,c:CAM==='free'?'auto':CAM}))}catch(e){}};
 function setPlat(p){plat=p;document.querySelectorAll('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));fillKeys()}
 function setOpts(){svg.classList.toggle('nolab',!opts.lab);svg.classList.toggle('noopt',!opts.opt);svg.classList.toggle('nohold',!opts.hold);svg.classList.toggle('nozone',!opts.zone);svg.classList.toggle('noerr',!opts.err);document.querySelectorAll('.tg button').forEach(b=>b.setAttribute('aria-pressed',!!opts[b.dataset.t]))}
 function setSpd(v){spd=v;document.querySelectorAll('#spd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
